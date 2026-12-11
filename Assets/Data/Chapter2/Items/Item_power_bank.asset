@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: accd970c5f9aa454592a692ae5458c0c, type: 3}
+  m_Name: Item_power_bank
+  m_EditorClassIdentifier: Assembly-CSharp::Survive.ItemData
+  id: power_bank
+  displayName: "\uBCF4\uC870\uBC30\uD130\uB9AC"
+  description: "\uCE90\uB9AC\uC5B4 \uC55E\uC8FC\uBA38\uB2C8\uC5D0 \uC788\uB358 \uBCF4\uC870\uBC30\uD130\uB9AC. \uAF49 \uCC28 \uC788\uB2E4! \uD734\uB300\uD3F0 \uB2E8\uC790\uB294 \uC548 \uB9DE\uB294\uB2E4."
+  icon: {fileID: 21300000, guid: dd9c01c0b05b17445b600e098e471eb4, type: 3}
+  isStructure: 0
+  isFailure: 0
+  isTool: 0

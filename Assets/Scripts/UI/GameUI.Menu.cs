@@ -7,7 +7,8 @@ using UnityEngine.UI;
 namespace Survive.UI
 {
     /// <summary>
-    /// 플로팅 메뉴: 아래쪽 동그란 버튼을 누르면 왼쪽으로 일자로 펼쳐진다.
+    /// 플로팅 메뉴: 아래쪽 동그란 버튼을 누르면 위로 세로로 펼쳐진다
+    /// (왼쪽으로 펼치면 가방 버튼·떠 있는 물건을 덮어서 위로 바꿈).
     /// [생존도감] [소리] [홈]. 홈은 확인 창을 띄운 뒤 스테이지 선택 화면으로.
     /// </summary>
     public partial class GameUI
@@ -22,12 +23,12 @@ namespace Survive.UI
         void BuildFloatingMenu(RectTransform parent, Vector2 corner)
         {
             menuOpen = false;
-            // 펼쳐지는 줄 (버튼 왼쪽)
+            // 펼쳐지는 기둥 (메뉴 버튼 바로 위)
             menuRow = UIKit.Node(parent, "MenuRow");
             menuRow.anchorMin = menuRow.anchorMax = new Vector2(1, 0);
-            menuRow.pivot = new Vector2(1, 0.5f);
-            menuRow.sizeDelta = new Vector2(3 * (MenuButton + 20), MenuButton);
-            menuRow.anchoredPosition = corner + new Vector2(-MenuButton - 20, MenuButton / 2f);
+            menuRow.pivot = new Vector2(0.5f, 0f);
+            menuRow.sizeDelta = new Vector2(MenuButton, 3 * (MenuButton + 20));
+            menuRow.anchoredPosition = corner + new Vector2(-MenuButton / 2f, MenuButton + 20);
 
             var icons = new[] { content.iconBook, content.iconSound, content.iconHome };
             var labels = new[] { "도감", Progress.SoundOn ? "소리" : "꺼짐", "홈" };
@@ -41,10 +42,11 @@ namespace Survive.UI
             {
                 var b = RoundIconButton(menuRow, "Menu_" + labels[i], icons[i], labels[i], actions[i]);
                 var r = (RectTransform)b.transform;
-                r.anchorMin = r.anchorMax = new Vector2(1, 0.5f);
-                r.anchoredPosition = new Vector2(-(icons.Length - 1 - i) * (MenuButton + 20) - MenuButton / 2f, 0);
+                r.anchorMin = r.anchorMax = new Vector2(0.5f, 0f);
+                // 위에서부터 도감 · 소리 · 홈 (홈이 메뉴 버튼에 가장 가깝다)
+                r.anchoredPosition = new Vector2(0, (icons.Length - 1 - i) * (MenuButton + 20) + MenuButton / 2f);
             }
-            menuRow.localScale = new Vector3(0f, 1f, 1f);
+            menuRow.localScale = new Vector3(1f, 0f, 1f);
             menuRow.gameObject.SetActive(false);
 
             // 메뉴 버튼
@@ -92,21 +94,22 @@ namespace Survive.UI
         void CloseMenu()
         {
             if (!menuOpen) return;
+            if (menuRow == null) { menuOpen = false; return; }
             ToggleMenu();
         }
 
         IEnumerator MenuAnim(bool open)
         {
             menuRow.gameObject.SetActive(true);
-            float from = menuRow.localScale.x, to = open ? 1f : 0f;
+            float from = menuRow.localScale.y, to = open ? 1f : 0f;
             for (float t = 0; t < 0.2f; t += Time.unscaledDeltaTime)
             {
                 float k = t / 0.2f;
                 k = open ? 1f - (1f - k) * (1f - k) : k * k;
-                menuRow.localScale = new Vector3(Mathf.Lerp(from, to, k), 1f, 1f);
+                menuRow.localScale = new Vector3(1f, Mathf.Lerp(from, to, k), 1f);
                 yield return null;
             }
-            menuRow.localScale = new Vector3(to, 1f, 1f);
+            menuRow.localScale = new Vector3(1f, to, 1f);
             if (!open) menuRow.gameObject.SetActive(false);
         }
 
@@ -137,12 +140,12 @@ namespace Survive.UI
 
         // ───────── 생존도감 ─────────
 
-        /// <summary>챕터에 나오는 모든 물건 (일반 → 실패작 순)</summary>
+        /// <summary>지금 챕터에 나오는 모든 물건 (일반 → 실패작 순)</summary>
         List<ItemData> AllItems()
         {
             var set = new List<ItemData>();
             void add(ItemData i) { if (i != null && !set.Contains(i)) set.Add(i); }
-            foreach (var st in content.stages)
+            foreach (var st in Stages)
             {
                 foreach (var s in st.startItems) add(s.item);
                 foreach (var sp in st.spots) foreach (var f in sp.finds) add(f);

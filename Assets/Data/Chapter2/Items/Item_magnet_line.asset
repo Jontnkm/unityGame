@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: accd970c5f9aa454592a692ae5458c0c, type: 3}
+  m_Name: Item_magnet_line
+  m_EditorClassIdentifier: Assembly-CSharp::Survive.ItemData
+  id: magnet_line
+  displayName: "\uC790\uC11D \uC904"
+  description: "\uC790\uC11D\uC5D0 \uB09A\uC2EF\uC904\uC744 \uBB36\uC5C8\uB2E4. \uC190\uC7A1\uC774\uAC00 \uC788\uC73C\uBA74 \uB09A\uC2DC\uAC00 \uB418\uACA0\uB2E4."
+  icon: {fileID: 21300000, guid: 3931fbab318f0fa4aabf61823f5a9359, type: 3}
+  isStructure: 0
+  isFailure: 0
+  isTool: 0

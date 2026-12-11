@@ -1,0 +1,311 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaf865f53f954174384213e1f67330c9, type: 3}
+  m_Name: Stage_2-1
+  m_EditorClassIdentifier: Assembly-CSharp::Survive.StageData
+  stageId: 2-1
+  situationTitle: "\uBE44\uB97C \uD53C\uD574\uC57C \uD574\uC694"
+  situationText: "\uD574 \uC9C8 \uB158 \uC625\uC0C1. \uBE68\uB798\uB97C \uAC77\uC73C\uB7EC \uC62C\uB77C\uC654\uB354\uB2C8 \uBB38\uC774 \uC7A0\uACBC\uB2E4. \uBE57\uBC29\uC6B8\uC774 \uAD75\uC5B4\uC9C4\uB2E4."
+  introMood: 3
+  introLine: "\uC5B4? \uBB38\uC774... \uC65C \uC548 \uC5F4\uB824?! \uBE44\uAE4C\uC9C0 \uC624\uC796\uC544!"
+  introStealItem: {fileID: 0}
+  introStealSpot: 
+  notebookHint: "\uBE44\uB2D0\uC740 \uC6B0\uC0B0\uBCF4\uB2E4 \uB113\uB2E4. \uBA38\uB9AC \uB4E4\uC5B4\uAC08 \uAD6C\uBA4D \uD558\uB098, \uAF49 \uC9D1\uC5B4 \uC904 \uAC83 \uD558\uB098\uBA74 \uC637\uC774 \uB41C\uB2E4."
+  journalEntry: "\uC625\uC0C1 1\uC2DC\uAC04\uC9F8. \uAE40\uC7A5 \uBE44\uB2D0\uB85C \uC6B0\uBE44\uB97C \uB9CC\uB4E4\uC5C8\uB2E4. \uAE40\uCE58 \uB0C4\uC0C8\uAC00 \uB098\uB294 \uC6B0\uBE44. \uB530\uB73B\uD558\uB2E4."
+  bagCapacity: 6
+  startItems: []
+  goalParts: []
+  spots:
+  - id: shed
+    label: "\uCC3D\uACE0"
+    position: {x: 0.885, y: 0.6}
+    size: {x: 0.15, y: 0.32}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 4
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 1
+    finds: []
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uCC3D\uACE0\uB294 \uC790\uBB3C\uC1E0\uB85C \uC7A0\uACA8 \uC788\uB2E4. \uC5F4\uC1E0\uB294... \uC9D1\uC8FC\uC778\uD55C\uD14C \uC788\uACA0\uC9C0."
+  - id: door
+    label: "\uC625\uC0C1 \uBB38"
+    position: {x: 0.33, y: 0.6}
+    size: {x: 0.11, y: 0.36}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 4
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 1
+    finds: []
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uCCA0\uCEE5\uCCA0\uCEE5... \uC548 \uC5F4\uB9B0\uB2E4. \uBD84\uBA85\uD788 \uC7A0\uACBC\uB2E4."
+  - id: tank
+    label: "\uBB3C\uD0F1\uD06C"
+    position: {x: 0.19, y: 0.92}
+    size: {x: 0.15, y: 0.12}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 3
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 1
+    finds: []
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uBB3C\uD0F1\uD06C. \uC62C\uB77C\uAC00 \uBD24\uC790 \uBE44\uB9CC \uB354 \uB9DE\uB294\uB2E4."
+  - id: antenna
+    label: "TV \uC548\uD14C\uB098"
+    position: {x: 0.34, y: 0.92}
+    size: {x: 0.1, y: 0.12}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 4
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 1
+    finds: []
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uC548\uD14C\uB098. \uC624\uB298 \uC800\uB141 \uB4DC\uB77C\uB9C8\uB294 \uAE00\uB800\uB2E4."
+  - id: laundry
+    label: "\uBE68\uB798"
+    position: {x: 0.61, y: 0.66}
+    size: {x: 0.22, y: 0.12}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 3
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 1
+    finds: []
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uBE68\uB798! ...\uB2E4 \uC816\uC5C8\uB2E4. \uC774\uAC83 \uB54C\uBB38\uC5D0 \uC62C\uB77C\uC628 \uAC74\uB370."
+  - id: ac
+    label: "\uC2E4\uC678\uAE30"
+    position: {x: 0.155, y: 0.49}
+    size: {x: 0.15, y: 0.11}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 4
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 1
+    finds: []
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uC2E4\uC678\uAE30. \uB530\uB73B\uD55C \uBC14\uB78C... \uB0A8\uC758 \uC9D1 \uAC70\uB2E4."
+  - id: planters
+    label: "\uC0C1\uCD94 \uD143\uBC2D"
+    position: {x: 0.85, y: 0.36}
+    size: {x: 0.18, y: 0.09}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 1
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 1
+    finds: []
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uC0C1\uCD94. \uC0DD\uC73C\uB85C\uB294 \uC880..."
+  - id: pigeons
+    label: "\uBE44\uB458\uAE30"
+    position: {x: 0.67, y: 0.31}
+    size: {x: 0.13, y: 0.11}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 1
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 1
+    finds: []
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uBE44\uB458\uAE30\uB4E4\uB3C4 \uBE44 \uB9DE\uB294 \uC911. \uB3D9\uC9C0\uB4E4\uC774\uB2E4."
+  - id: basin
+    label: "\uBE68\uAC04 \uB300\uC57C"
+    position: {x: 0.86, y: 0.24}
+    size: {x: 0.14, y: 0.08}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 3
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 1
+    finds: []
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uBE68\uAC04 \uB300\uC57C. \uBE57\uBB3C\uC774 \uBC8C\uC368 \uBC18\uC774\uB2E4."
+  - id: hose
+    label: "\uD638\uC2A4"
+    position: {x: 0.95, y: 0.18}
+    size: {x: 0.1, y: 0.08}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 3
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 1
+    finds: []
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uD638\uC2A4. \uC9C0\uAE08\uC740 \uBB3C\uC774 \uB118\uCCD0 \uB09C\uB2E4."
+  - id: slipper
+    label: "\uC2AC\uB9AC\uD37C"
+    position: {x: 0.835, y: 0.12}
+    size: {x: 0.1, y: 0.06}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 4
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 1
+    finds: []
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uC2AC\uB9AC\uD37C \uD55C \uC9DD. \uB098\uBA38\uC9C0\uB294 4\uCE35 \uC544\uB798\uB85C \uB5A8\uC5B4\uC84C\uB098."
+  - id: drain
+    label: "\uBC30\uC218\uAD6C"
+    position: {x: 0.68, y: 0.05}
+    size: {x: 0.16, y: 0.07}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 3
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 1
+    finds: []
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uBC30\uC218\uAD6C. \uBB3C\uC774 \uCF78\uCF78 \uBE60\uC9C4\uB2E4."
+  - id: jars
+    label: "\uC7A5\uB3C5"
+    position: {x: 0.27, y: 0.17}
+    size: {x: 0.15, y: 0.3}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 4
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 1
+    finds: []
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uC7A5\uB3C5. \uB41C\uC7A5 \uB0C4\uC0C8\uAC00 \uC194\uC194."
+  - id: jar
+    label: "\uBE44\uB2D0 \uB36E\uC778 \uC7A5\uB3C5"
+    position: {x: 0.12, y: 0.36}
+    size: {x: 0.23, y: 0.13}
+    action: 1
+    tapsPerFind: 2
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 3
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 0
+    finds:
+    - {fileID: 11400000, guid: 059bc7a98e8927045ba796d6a5aeb006, type: 2}
+    lockedMessage: 
+    progressMessage: "\uBCBD\uB3CC\uC774 \uBB34\uAC70\uC6CC... \uBE44\uB2D0\uC744 \uBE7C\uB0B4\uB294 \uC911!"
+    emptyMessage: "\uBE44\uB2D0 \uBC97\uAE34 \uC7A5\uB3C5. \uAE40\uCE58\uC57C \uBBF8\uC548, \uC7A0\uAE50\uB9CC \uBE4C\uB9B4\uAC8C."
+  - id: nest
+    label: "\uBE44\uB458\uAE30 \uB465\uC9C0"
+    position: {x: 0.155, y: 0.575}
+    size: {x: 0.13, y: 0.07}
+    action: 1
+    tapsPerFind: 2
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 1
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 0
+    finds:
+    - {fileID: 11400000, guid: d5556e1f350939640923d4430300b30a, type: 2}
+    lockedMessage: 
+    progressMessage: "\uAD6C\uAD6C\uAD6C! \uBE44\uB458\uAE30\uAC00 \uC9F8\uB824\uBCF8\uB2E4... \uD558\uB098\uB9CC!"
+    emptyMessage: "\uB465\uC9C0\uB294 \uB0A8\uACA8 \uB450\uC790. \uC9D1 \uC5C6\uB294 \uC11C\uB7EC\uC6C0\uC740 \uB0B4\uAC00 \uC798 \uC548\uB2E4."
+  - id: box
+    label: "\uD0DD\uBC30 \uC0C1\uC790"
+    position: {x: 0.41, y: 0.44}
+    size: {x: 0.08, y: 0.09}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 2
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 0
+    finds:
+    - {fileID: 11400000, guid: 59d2c09060647f44daefe2ca069873e2, type: 2}
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uBE48 \uC0C1\uC790. \uC218\uC2E0\uC778: \uC9D1\uC8FC\uC778. \uBBF8\uC548\uD569\uB2C8\uB2E4."
+  - id: chili
+    label: "\uACE0\uCD94 \uD654\uBD84"
+    position: {x: 0.955, y: 0.47}
+    size: {x: 0.09, y: 0.18}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 1
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 0
+    finds:
+    - {fileID: 11400000, guid: 0a3ad5817ca13964f9aa6081d0d3530a, type: 2}
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uACE0\uCD94\uAC00 \uBE44\uB97C \uB9DE\uACE0 \uC2E0\uB0AC\uB2E4."
+  structurePlaces: []
+  goal: {fileID: 11400000, guid: e519b3914f1b20a42a3cb808245333c9, type: 2}
+  recipeBook: {fileID: 11400000, guid: a7adb92299670134292a01d99d12fe6b, type: 2}
+  goldReward: 40
+  background: {fileID: 21300000, guid: a8156a693203bd94bb1d2615602eb1cf, type: 3}
+  lockedThumb: {fileID: 21300000, guid: 2efcc0c50f659524590068394e055873, type: 3}
+  cleanBackground: {fileID: 0}
+  solvedImage: {fileID: 21300000, guid: a8156a693203bd94bb1d2615602eb1cf, type: 3}

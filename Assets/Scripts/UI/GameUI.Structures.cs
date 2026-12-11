@@ -95,6 +95,9 @@ namespace Survive.UI
                 if (show && !instant && Application.isPlaying)
                 {
                     StartCoroutine(StructureAppear(v.root));
+                    // 새 설치물이 놓이면 가방 창을 내리고 장면을 그쪽으로 옮겨서 바로 보이게
+                    if (bagOpen) SetBag(false);
+                    if (sceneZoom != null) sceneZoom.FocusOn(v.place.position, 0f, false, 4f);
                     if (!structureHintShown && UsedAsIngredient(v.place.item))
                     {
                         structureHintShown = true;
@@ -148,14 +151,27 @@ namespace Survive.UI
 
         bool TryDropOnStructure(ItemData item, PointerEventData e)
         {
+            // 손가락 끝이 살짝 빗나가도 놓이도록, 화면에서 설치물 둘레를 넉넉히 잡는다
+            StructureView best = null;
+            float bestDist = float.MaxValue;
+            var corners = new Vector3[4];
+            float pad = 60f * (canvas != null ? canvas.scaleFactor : 1f);
             foreach (var v in structureViews)
             {
-                if (!v.shown || v.root == null) continue;
-                if (!RectTransformUtility.RectangleContainsScreenPoint(v.root, e.position, e.pressEventCamera)) continue;
-                CraftWithStructure(item, v.place.item);
-                return true;
+                if (!v.shown || v.root == null || !v.root.gameObject.activeInHierarchy) continue;
+                v.root.GetWorldCorners(corners);
+                Vector2 a = RectTransformUtility.WorldToScreenPoint(e.pressEventCamera, corners[0]);
+                Vector2 b = RectTransformUtility.WorldToScreenPoint(e.pressEventCamera, corners[2]);
+                var min = Vector2.Min(a, b) - Vector2.one * pad;
+                var max = Vector2.Max(a, b) + Vector2.one * pad;
+                var p = e.position;
+                if (p.x < min.x || p.y < min.y || p.x > max.x || p.y > max.y) continue;
+                float d = Vector2.Distance(p, (a + b) / 2f);
+                if (d < bestDist) { bestDist = d; best = v; }
             }
-            return false;
+            if (best == null) return false;
+            CraftWithStructure(item, best.place.item);
+            return true;
         }
 
         public void CraftWithStructure(ItemData item, ItemData structure)

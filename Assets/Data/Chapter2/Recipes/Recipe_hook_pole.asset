@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c472b96d797289d4fb150e0ee7f6e654, type: 3}
+  m_Name: Recipe_hook_pole
+  m_EditorClassIdentifier: Assembly-CSharp::Survive.RecipeData
+  a: {fileID: 11400000, guid: ba53afcee059af747a7d3fa9c62e7c3e, type: 2}
+  b: {fileID: 11400000, guid: fb13f05d9ab32fa4886904e5b13c55f4, type: 2}
+  result: {fileID: 11400000, guid: 24d898788f068484baf986b657d85a90, type: 2}

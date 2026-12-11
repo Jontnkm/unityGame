@@ -61,7 +61,8 @@ namespace Survive.EditorTools
                 Run("데이터 확인", TestData);
                 Run("처음 상태에서 모든 스테이지 해결 가능", TestAllStagesSolvableAtStart);
                 Run("탐색: 도구 없으면 잠김, 엉뚱한 도구 거절, 도구는 안 사라짐", TestToolSpot);
-                Run("탐색: 모래더미는 3번 파야 돌이 나옴", TestDigSpot);
+                Run("탐색: 소라게는 3번 쫓아야 돌을 내놓음", TestDigSpot);
+                Run("탐색: 꽝 오브젝트는 아무것도 안 나오고 목숨도 그대로", TestDecoySpot);
                 Run("탐색: 다 찾은 곳은 비어 있음", TestEmptySpot);
                 Run("1-1 정상 클리어 (돌+돌, 불씨, 장작, 모닥불)", Test_1_1_Clear);
                 Run("1-1 함정: 코코넛+돌 → 목숨 하나 잃고 재료 되돌림", Test_1_1_CoconutTrap);
@@ -96,6 +97,12 @@ namespace Survive.EditorTools
                 Run("평가: 끼룩이 3 / 2 / 1 기준", TestRating);
                 Run("스테이지 잠금: 클리어하면 다음 스테이지가 열림", TestUnlock);
                 Run("모든 스테이지에 운수 첫마디가 있음", TestIntroLines);
+                Run("챕터 2: 모든 스테이지 시작 상태에서 해결 가능", Test_C2_Solvable);
+                Run("챕터 2: 2-1~2-11 물건을 다 모은 뒤 힌트만 따라가도 클리어, 목숨 안 잃음", Test_C2_HintClear);
+                Run("챕터 2: 함정 조합은 모두 목숨 -1 (실패작 표시)", Test_C2_Traps);
+                Run("챕터 2: 2-5 실외기에 젖은 셔츠 → 마른 셔츠로 바로 해결", Test_C2_ShirtDryClears);
+                Run("챕터 2: 2-6 끼룩이는 새우깡 접시가 있어야만 열쇠를 떨어뜨림", Test_C2_SeagullTool);
+                Run("챕터 2: 챕터 1을 다 깨야 열리고, 진행은 챕터마다 따로 저장", Test_C2_ChapterUnlock);
             }
             catch (Exception e)
             {
@@ -229,7 +236,8 @@ namespace Survive.EditorTools
 
         static void TestData()
         {
-            Check(stages.Count == 11, $"스테이지가 11개여야 하는데 {stages.Count}개");
+            Check(stages.Keys.Count(k => k.StartsWith("1-")) == 11, $"챕터 1 스테이지가 11개여야 하는데 {stages.Keys.Count(k => k.StartsWith("1-"))}개");
+            Check(stages.Keys.Count(k => k.StartsWith("2-")) == 11, $"챕터 2 스테이지가 11개여야 하는데 {stages.Keys.Count(k => k.StartsWith("2-"))}개");
             Check(items.Count >= 30, $"물건이 30개 이상이어야 하는데 {items.Count}개");
             Line($"       (물건 {items.Count}개)");
             foreach (var st in stages.Values)
@@ -241,7 +249,7 @@ namespace Survive.EditorTools
                 Check(st.spots.Count >= 4, $"{st.stageId}: 탐색 장소가 4곳 이상이어야 함");
                 foreach (var sp in st.spots)
                 {
-                    Check((sp.finds.Count > 0 || sp.transforms.Count > 0) && sp.finds.All(f => f != null), $"{st.stageId}/{sp.id}: 찾을 물건도, 가져가 바꿀 것도 없음");
+                    Check((sp.decoy || sp.finds.Count > 0 || sp.transforms.Count > 0) && sp.finds.All(f => f != null), $"{st.stageId}/{sp.id}: 찾을 물건도, 가져가 바꿀 것도 없음");
                     Check(sp.action != SpotAction.UseTool || sp.requiredTool != null, $"{st.stageId}/{sp.id}: 도구가 지정되지 않음");
                     Check(sp.action != SpotAction.UseTool || st.spots.Any(o => o.finds.Contains(sp.requiredTool)) || st.startItems.Any(x => x.item == sp.requiredTool)
                         || st.recipeBook.recipes.Any(r => r != null && r.result == sp.requiredTool),
@@ -265,7 +273,7 @@ namespace Survive.EditorTools
             var s = NewSession("1-1");
             var palm = Spot(s, "palm");
             Check(s.Interact(palm) == SpotResult.NeedTool, "긴 막대기 없이 야자수를 조사했는데 잠기지 않음");
-            Search(s, "bush");
+            Search(s, "twig");
             Check(s.Interact(palm, I("branch")) == SpotResult.WrongTool, "나뭇가지로 야자수를 털 수 있음 (긴 막대기여야 함)");
             Search(s, "wreck");
             Search(s, "palm", 1, "long_stick");
@@ -276,26 +284,42 @@ namespace Survive.EditorTools
         static void TestDigSpot()
         {
             var s = NewSession("1-1");
-            var sand = Spot(s, "sand");
-            Check(s.Interact(sand) == SpotResult.Progress, "1번 팠는데 진행 상태가 아님");
-            Check(s.Interact(sand) == SpotResult.Progress, "2번 팠는데 진행 상태가 아님");
-            Check(s.Interact(sand) == SpotResult.Found, "3번 팠는데 돌이 나오지 않음");
-            Check(s.Inventory.Count(I("stone")) == 1, "모래더미에서 돌이 나오지 않음");
+            var crab = Spot(s, "crab");
+            Check(s.Interact(crab) == SpotResult.Progress, "1번 쫓았는데 진행 상태가 아님");
+            Check(s.Interact(crab) == SpotResult.Progress, "2번 쫓았는데 진행 상태가 아님");
+            Check(s.Interact(crab) == SpotResult.Found, "3번 쫓았는데 돌이 나오지 않음");
+            Check(s.Inventory.Count(I("stone")) == 1, "소라게 자리에서 돌이 나오지 않음");
+        }
+
+        static void TestDecoySpot()
+        {
+            var s = NewSession("1-1");
+            int decoys = 0;
+            foreach (var sp in s.Stage.spots)
+            {
+                if (!sp.decoy) continue;
+                decoys++;
+                Check(s.Interact(sp) == SpotResult.Empty, $"꽝 오브젝트({sp.label})에서 빈 결과가 아님");
+                Check(!string.IsNullOrEmpty(sp.emptyMessage), $"꽝 오브젝트({sp.label})에 운수 한마디가 없음");
+            }
+            Check(decoys >= 5, $"1-1에 꽝 오브젝트가 5개 이상이어야 하는데 {decoys}개");
+            Check(s.Inventory.UsedSlots == 0 && s.LivesLeft == StageSession.MaxLives, "꽝을 눌렀는데 가방이나 목숨이 바뀜");
         }
 
         static void TestEmptySpot()
         {
             var s = NewSession("1-1");
-            Search(s, "bush", 2);
-            Check(s.Interact(Spot(s, "bush")) == SpotResult.Empty, "다 뒤진 덤불에서 또 물건이 나옴");
-            Check(s.Inventory.Count(I("branch")) == 2, "덤불에서 나뭇가지 2개가 나와야 함");
+            Search(s, "nest");
+            Check(s.Interact(Spot(s, "nest")) == SpotResult.Empty, "다 뒤진 둥지에서 또 물건이 나옴");
+            Check(s.Inventory.Count(I("branch")) == 1, "둥지에서 나뭇가지 1개가 나와야 함");
         }
 
         static void Clear_1_1(StageSession s)
         {
-            Search(s, "bush", 2);
-            Search(s, "rocks");
-            Search(s, "sand");
+            Search(s, "twig");
+            Search(s, "nest");
+            Search(s, "boot");
+            Search(s, "crab");
             Search(s, "wreck");
             Search(s, "palm", 1, "long_stick");
             Craft(s, "stone", "stone", CraftOutcome.Success, "flint");
@@ -317,7 +341,7 @@ namespace Survive.EditorTools
             var s = NewSession("1-1");
             Search(s, "wreck");
             Search(s, "palm", 2, "long_stick");
-            Search(s, "rocks");
+            Search(s, "boot");
             Check(s.Inventory.Count(I("coconut")) == 1, "야자수에서 코코넛이 나오지 않음");
             Craft(s, "coconut", "stone", CraftOutcome.FailureItem, "cracked_coconut");
             Check(!s.IsStuck, "목숨이 남았는데 바로 실패 판정이 남");
@@ -342,7 +366,7 @@ namespace Survive.EditorTools
         static void TestLives()
         {
             var s = NewSession("1-1");
-            Search(s, "wreck"); Search(s, "palm", 2, "long_stick"); Search(s, "rocks");
+            Search(s, "wreck"); Search(s, "palm", 2, "long_stick"); Search(s, "boot");
             BurnAllLives(s, "coconut", "stone", "cracked_coconut");
             s.ReturnToCheckpoint();
             Check(s.LivesLeft == StageSession.MaxLives, "체크포인트로 돌아갔는데 목숨이 다시 차지 않음");
@@ -352,10 +376,10 @@ namespace Survive.EditorTools
         static void Test_1_2_Clear()
         {
             var s = NewSession("1-2");
-            Search(s, "mast");
-            Search(s, "driftwood", 2);
+            Search(s, "boat");
+            Search(s, "kite", 2);
+            Search(s, "driftwood");
             Search(s, "water", 1, "long_stick");
-            Search(s, "crate");
             Craft(s, "branch", "rope", CraftOutcome.Success, "drying_rack");
             Craft(s, "wet_sail", "drying_rack", CraftOutcome.Success, "dry_cloth");
             Check(s.Inventory.Count(I("drying_rack")) == 1, "건조대(설치물)가 조합 후 사라짐");
@@ -368,7 +392,7 @@ namespace Survive.EditorTools
         static void Test_1_2_BurntSail()
         {
             var s = NewSession("1-2");
-            Search(s, "mast");
+            Search(s, "boat");
             Craft(s, "wet_sail", "campfire", CraftOutcome.FailureItem, "burnt_sail");
             Check(!s.IsStuck && s.LivesLeft == StageSession.MaxLives - 1, "탄 돛 이후 목숨 하나로 막아야 함");
             Check(s.Inventory.Count(I("wet_sail")) == 1, "목숨을 잃었는데 젖은 돛이 돌아오지 않음");
@@ -376,16 +400,17 @@ namespace Survive.EditorTools
 
         static void Gather_1_3(StageSession s)
         {
-            Search(s, "sand");
-            Search(s, "driftwood", 2);
-            Search(s, "shore");
+            Search(s, "cooler");
+            Search(s, "chair");
+            Search(s, "scarecrow");
+            Search(s, "hourglass");
         }
 
         static void Test_1_3_Clear()
         {
             var s = NewSession("1-3");
             Gather_1_3(s);
-            Use(s, "puddle", "empty_bottle", "muddy_water");
+            Use(s, "tire", "empty_bottle", "muddy_water");
             Craft(s, "branch", "campfire", CraftOutcome.Success, "charcoal");
             Craft(s, "fine_sand", "charcoal", CraftOutcome.Success, "filter_layer");
             Craft(s, "filter_layer", "cloth_scrap", CraftOutcome.Success, "water_filter");
@@ -421,7 +446,7 @@ namespace Survive.EditorTools
                 "체크포인트 복귀 후 시작 아이템(모닥불, 담요)이 없음");
             Check(s.Inventory.Count(I("seawater_bottle")) == 0 && s.Inventory.Count(I("salt")) == 0,
                 "체크포인트 복귀 후 이전 아이템이 남아 있음");
-            Check(s.FoundCount(Spot(s, "sand")) == 0 && s.FoundCount(Spot(s, "shore")) == 0,
+            Check(s.FoundCount(Spot(s, "cooler")) == 0 && s.FoundCount(Spot(s, "hourglass")) == 0,
                 "체크포인트 복귀 후 탐색 장소가 원래대로 돌아오지 않음");
             Check(s.AdContinuesLeft == 0, "체크포인트 복귀로 이어하기 횟수가 초기화됨 (스테이지당 2번이어야 함)");
             Check(s.LivesLeft == StageSession.MaxLives, "체크포인트 복귀 후 목숨이 다시 차지 않음");
@@ -449,12 +474,12 @@ namespace Survive.EditorTools
         static void Test_1_3_Bottle()
         {
             var s = NewSession("1-3");
-            Search(s, "sand");
+            Search(s, "cooler");
             Use(s, "shore", "empty_bottle", "seawater_bottle");
             Check(s.Inventory.Count(I("empty_bottle")) == 0, "물을 떴는데 빈 병이 남아 있음");
             Use(s, "shore", "seawater_bottle", "empty_bottle");
-            Use(s, "puddle", "empty_bottle", "muddy_water");
-            Check(s.Interact(Spot(s, "puddle")) != SpotResult.Found, "빈손으로 웅덩이를 눌렀는데 물건이 나옴");
+            Use(s, "tire", "empty_bottle", "muddy_water");
+            Check(s.Interact(Spot(s, "tire")) != SpotResult.Found, "빈손으로 웅덩이를 눌렀는데 물건이 나옴");
             Use(s, "shore", "muddy_water", "empty_bottle");
         }
 
@@ -462,7 +487,7 @@ namespace Survive.EditorTools
         {
             var s = NewSession("1-3");
             Gather_1_3(s);
-            Use(s, "puddle", "empty_bottle", "muddy_water");
+            Use(s, "tire", "empty_bottle", "muddy_water");
             Craft(s, "muddy_water", "campfire", CraftOutcome.FailureItem, "boiled_mud");
             Check(!s.IsStuck && s.LivesLeft == StageSession.MaxLives - 1, "흙탕물을 바로 끓였으면 목숨 하나로 막아야 함");
             Check(s.Inventory.Count(I("muddy_water")) == 1, "목숨을 잃었는데 흙탕물 병이 돌아오지 않음");
@@ -506,9 +531,9 @@ namespace Survive.EditorTools
         {
             var gather = new Dictionary<string, string[]>
             {
-                { "1-5", new[] { "pole", "crate", "worms", "rocks", "pebbles" } },
-                { "1-6", new[] { "bush", "bush", "wreck", "crate", "pebbles", "pebbles", "pebbles" } },
-                { "1-7", new[] { "pole", "crate", "pebbles", "pebbles" } },
+                { "1-5", new[] { "ladder", "anchor", "sneaker", "bucket", "net" } },
+                { "1-6", new[] { "snowman", "snowman", "dinghy", "towel", "bucket", "bucket", "bucket" } },
+                { "1-7", new[] { "broom", "net", "nest", "newspaper" } },
             };
             foreach (var kv in gather)
             {
@@ -530,13 +555,130 @@ namespace Survive.EditorTools
             }
         }
 
+
+        // ───────── 챕터 2 ─────────
+
+        static readonly string[] C2 = { "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8", "2-9", "2-10", "2-11" };
+
+        static void Test_C2_Solvable()
+        {
+            foreach (var id in C2)
+            {
+                var s = NewSession(id);
+                Check(s.CanReachGoal(), $"{id}: 시작 상태에서 목표({s.Stage.goal.displayName})에 도달할 수 없음");
+                Check(s.Stage.background != null, $"{id}: 배경 그림이 없음");
+            }
+        }
+
+        /// <summary>도구 없이 열리는 곳을 전부 뒤진 뒤 힌트대로 끝까지</summary>
+        static StageSession C2Solve(string id)
+        {
+            var s = NewSession(id);
+            foreach (var sp in s.Stage.spots)
+            {
+                if (sp.decoy || sp.action == SpotAction.UseTool) continue;
+                for (int i = 0; i < sp.finds.Count; i++)
+                {
+                    SpotResult r; int guard = 0;
+                    do { r = s.Interact(sp); } while (r == SpotResult.Progress && ++guard < 20);
+                    Check(r == SpotResult.Found, $"{id}/{sp.id}: 예상 Found, 실제 {r}");
+                }
+            }
+            for (int guard = 0; guard < 14 && !s.IsCleared; guard++)
+            {
+                var step = s.NextHintStep();
+                Check(step != null, $"{id}: 해결 전에 힌트 단계가 사라짐");
+                if (step.IsCraft)
+                {
+                    var r = s.Craft(step.recipe.a, step.recipe.b);
+                    Check(r.outcome == CraftOutcome.Success, $"{id}: 힌트대로 {step.recipe.a.displayName}+{step.recipe.b.displayName} 했는데 {r.outcome}");
+                }
+                else FollowChange(s, step);
+            }
+            return s;
+        }
+
+        static void Test_C2_HintClear()
+        {
+            foreach (var id in C2)
+            {
+                var s = C2Solve(id);
+                Check(s.IsCleared, $"{id}: 힌트만 따라갔는데 해결되지 않음");
+                Check(s.LivesLost == 0, $"{id}: 정답대로 했는데 목숨을 잃음");
+                Check(s.Rating == 3, $"{id}: 힌트 없이 정답이면 끼룩이 3마리여야 하는데 {s.Rating}");
+            }
+        }
+
+        static void Test_C2_Traps()
+        {
+            int traps = 0;
+            foreach (var id in C2)
+            {
+                var st = stages[id];
+                foreach (var rec in st.recipeBook.recipes)
+                {
+                    if (rec == null || !rec.result.isFailure) continue;
+                    traps++;
+                    var s = NewSession(id);
+                    // 재료를 직접 넣어 함정을 재현한다
+                    if (!rec.a.isStructure || s.Inventory.Count(rec.a) == 0) s.Inventory.ForceAdd(rec.a);
+                    if (!rec.b.isStructure || s.Inventory.Count(rec.b) == 0) s.Inventory.ForceAdd(rec.b);
+                    var r = s.Craft(rec.a, rec.b);
+                    Check(r.outcome == CraftOutcome.FailureItem, $"{id}: {rec.a.displayName}+{rec.b.displayName} → 실패작이 아님 ({r.outcome})");
+                }
+                Check(st.recipeBook.recipes.Any(r => r != null && r.result.isFailure), $"{id}: 함정 조합이 하나도 없음");
+            }
+            Line($"       (챕터 2 함정 {traps}개)");
+        }
+
+        static void Test_C2_ShirtDryClears()
+        {
+            var s = NewSession("2-5");
+            Search(s, "broom"); Search(s, "hangers");
+            Craft(s, "broom", "wire_hanger", CraftOutcome.Success, "hook_pole");
+            Search(s, "shirt", 1, "hook_pole");
+            Check(s.Inventory.Count(I("hook_pole")) == 1, "갈고리 장대가 쓰고 나서 사라짐");
+            Use(s, "ac", "wet_shirt", "dry_shirt");
+            Check(s.IsCleared, "마른 셔츠가 생겼는데 해결되지 않음");
+        }
+
+        static void Test_C2_SeagullTool()
+        {
+            var s = NewSession("2-6");
+            var gull = Spot(s, "gull");
+            Check(s.Interact(gull) == SpotResult.NeedTool, "맨손으로 끼룩이에게 다가갔는데 잠기지 않음");
+            Search(s, "sofa"); Search(s, "grill");
+            Check(s.Interact(gull, I("shrimp_chips")) == SpotResult.WrongTool, "봉지째 새우깡으로 열쇠를 받아냄 (접시에 담아야 함)");
+            Craft(s, "shrimp_chips", "paper_plate", CraftOutcome.Success, "shrimp_bait");
+            Search(s, "gull", 1, "shrimp_bait");
+            Check(s.IsCleared, "열쇠가 떨어졌는데 해결되지 않음");
+        }
+
+        static void Test_C2_ChapterUnlock()
+        {
+            Progress.Chapter = 0;
+            Progress.MarkCleared(0, 11);
+            Check(Progress.UnlockedStage == 1, "챕터 1에서 1-2가 열리지 않음");
+            Progress.Chapter = 1;
+            Check(Progress.UnlockedStage == 0, "챕터 2 진행이 챕터 1과 섞임");
+            Progress.MarkCleared(0, 11);
+            Check(Progress.UnlockedStage == 1 && Progress.PendingUnlock == 1, "챕터 2에서 2-2가 열리지 않음");
+            Progress.Chapter = 0;
+            Check(Progress.UnlockedStage == 1, "챕터 2를 진행했더니 챕터 1 진행이 바뀜");
+            var content = AssetDatabase.LoadAssetAtPath<GameContent>("Assets/Data/GameContent.asset");
+            Check(content != null && content.chapters.Count >= 2, "GameContent에 챕터 2가 없음");
+            Check(content.chapters[1].stages.Count == 11, "챕터 2 스테이지가 11개가 아님");
+            Check(content.chapters[1].opening.Count > 0 && content.chapters[1].ending.Count > 0, "챕터 2 오프닝·엔딩 컷이 없음");
+            Progress.Chapter = 0;
+        }
+
         static void Test_1_4_BagLimit()
         {
             var s = NewSession("1-4");
             Check(s.Inventory.UsedSlots == 1, $"시작 가방 칸이 1(담요)이어야 하는데 {s.Inventory.UsedSlots}");
-            Search(s, "driftwood");
-            Search(s, "bush", 2);
-            Search(s, "crate");
+            Search(s, "flag");
+            Search(s, "toyboat");
+            Search(s, "hammock");
             Search(s, "palm", 2, "long_stick");
             Check(s.Inventory.UsedSlots == 5, $"가방 칸이 5여야 하는데 {s.Inventory.UsedSlots}");
             Check(s.Interact(Spot(s, "palm"), I("long_stick")) == SpotResult.BagFull, "가방이 꽉 찼는데 코코넛이 들어감");
@@ -546,9 +688,9 @@ namespace Survive.EditorTools
         static void Test_1_4_Clear()
         {
             var s = NewSession("1-4");
-            Search(s, "driftwood");
-            Search(s, "bush", 2);
-            Search(s, "crate");
+            Search(s, "flag");
+            Search(s, "toyboat");
+            Search(s, "hammock");
             Search(s, "palm", 2, "long_stick");
             Craft(s, "branch", "rope", CraftOutcome.Success, "frame");
             Craft(s, "palm_leaf", "palm_leaf", CraftOutcome.Success, "leaf_bundle");
@@ -561,7 +703,7 @@ namespace Survive.EditorTools
             var s = NewSession("1-11");
             Search(s, "hut");
             Search(s, "palm", 1, "long_stick");
-            Search(s, "bush", 2);
+            Search(s, "rack", 2);
             Use(s, "shore", "palm_leaf", "wet_palm_leaf");
             Craft(s, "branch", "branch", CraftOutcome.Success, "firewood");
             Craft(s, "firewood", "campfire", CraftOutcome.Success, "big_fire");
@@ -585,13 +727,13 @@ namespace Survive.EditorTools
             bool newFound = false;
             var s = NewSession("1-1");
             s.Crafted += (item, first) => newFound = first;
-            Search(s, "bush", 2);
+            Search(s, "twig"); Search(s, "nest");
             Craft(s, "branch", "branch", CraftOutcome.Success, "firewood");
             Check(newFound, "장작을 처음 만들었는데 새로 등록으로 표시되지 않음");
 
             var s2 = NewSession("1-1");
             s2.Crafted += (item, first) => newFound = first;
-            Search(s2, "bush", 2);
+            Search(s2, "twig"); Search(s2, "nest");
             Craft(s2, "branch", "branch", CraftOutcome.Success, "firewood");
             Check(!newFound, "장작을 두 번째 만들었는데 또 새로 등록으로 표시됨");
         }
@@ -611,7 +753,7 @@ namespace Survive.EditorTools
             var r = s.NextHintStep();
             Check(r != null, "1-1 시작 때 힌트 조합이 없음");
             // 따라가 보며 매번 힌트 조합을 할 수 있으면 그대로 만들어 끝까지 가는지
-            Search(s, "bush", 2); Search(s, "rocks"); Search(s, "sand"); Search(s, "wreck"); Search(s, "palm", 1, "long_stick");
+            Search(s, "twig"); Search(s, "nest"); Search(s, "boot"); Search(s, "crab"); Search(s, "wreck"); Search(s, "palm", 1, "long_stick");
             for (int guard = 0; guard < 8 && !s.IsCleared; guard++)
             {
                 var step = s.NextHintStep();
@@ -636,10 +778,10 @@ namespace Survive.EditorTools
             Check(b.Rating == 2, $"유료 힌트를 썼는데 평가가 2가 아님 ({b.Rating})");
 
             var c = NewSession("1-1");
-            Search(c, "wreck"); Search(c, "palm", 2, "long_stick"); Search(c, "sand");
+            Search(c, "wreck"); Search(c, "palm", 2, "long_stick"); Search(c, "boot");
             BurnAllLives(c, "coconut", "stone", "cracked_coconut");
             Check(c.ContinueWithAd(), "이어하기 실패");
-            Search(c, "bush", 2); Search(c, "rocks");
+            Search(c, "twig"); Search(c, "nest"); Search(c, "crab");
             Craft(c, "stone", "stone", CraftOutcome.Success, "flint");
             Craft(c, "branch", "branch", CraftOutcome.Success, "firewood");
             Craft(c, "dry_leaf", "flint", CraftOutcome.Success, "ember");
@@ -647,9 +789,9 @@ namespace Survive.EditorTools
             Check(c.Rating == 1, $"이어하기를 썼는데 평가가 1이 아님 ({c.Rating})");
 
             var d = NewSession("1-1");
-            Search(d, "wreck"); Search(d, "palm", 2, "long_stick"); Search(d, "sand");
+            Search(d, "wreck"); Search(d, "palm", 2, "long_stick"); Search(d, "boot");
             Craft(d, "coconut", "stone", CraftOutcome.FailureItem, "cracked_coconut"); // 목숨 -1, 되돌림
-            Search(d, "bush", 2); Search(d, "rocks");
+            Search(d, "twig"); Search(d, "nest"); Search(d, "crab");
             Craft(d, "stone", "stone", CraftOutcome.Success, "flint");
             Craft(d, "branch", "branch", CraftOutcome.Success, "firewood");
             Craft(d, "dry_leaf", "flint", CraftOutcome.Success, "ember");
@@ -679,7 +821,7 @@ namespace Survive.EditorTools
         static void Test_Fishing()
         {
             var s = NewSession("1-5");
-            Search(s, "pole"); Search(s, "crate"); Search(s, "worms"); Search(s, "rocks"); Search(s, "pebbles");
+            Search(s, "ladder"); Search(s, "anchor"); Search(s, "sneaker"); Search(s, "bucket"); Search(s, "net");
             Check(s.Interact(Spot(s, "sea")) == SpotResult.NeedTool, "맨손으로 바다에서 물고기를 잡을 수 있음");
             Craft(s, "long_stick", "rope", CraftOutcome.Success, "fishing_rod");
             Craft(s, "shell", "stone", CraftOutcome.Success, "shell_hook");
@@ -695,7 +837,7 @@ namespace Survive.EditorTools
         static void Test_FishingTrap()
         {
             var s = NewSession("1-5");
-            Search(s, "worms");
+            Search(s, "sneaker");
             Craft(s, "bait", "campfire", CraftOutcome.FailureItem, "grilled_worm");
             Check(!s.IsStuck && s.LivesLeft == StageSession.MaxLives - 1, "미끼를 구웠으면 목숨 하나로 막아야 함");
             Check(s.Inventory.Count(I("bait")) == 1, "목숨을 잃었는데 미끼가 돌아오지 않음");
@@ -704,7 +846,7 @@ namespace Survive.EditorTools
         static void Test_Slingshot()
         {
             var s = NewSession("1-6");
-            Search(s, "bush", 2); Search(s, "wreck"); Search(s, "crate"); Search(s, "pebbles", 3);
+            Search(s, "snowman", 2); Search(s, "dinghy"); Search(s, "towel"); Search(s, "bucket", 3);
             Craft(s, "stone", "stone", CraftOutcome.Success, "flint");
             Craft(s, "rubber_tube", "flint", CraftOutcome.Success, "rubber_band");
             Craft(s, "y_branch", "rubber_band", CraftOutcome.Success, "slingshot_frame");
@@ -722,14 +864,14 @@ namespace Survive.EditorTools
         {
             var s = NewSession("1-6");
             Check(s.Interact(Spot(s, "seagull")) == SpotResult.NeedTool, "맨손으로 끼룩이에게서 생선을 되찾을 수 있음");
-            Search(s, "bush");
+            Search(s, "snowman");
             Check(s.Interact(Spot(s, "seagull"), I("y_branch")) == SpotResult.WrongTool, "Y자 가지만으로 생선을 되찾을 수 있음");
         }
 
         static void Test_Spear()
         {
             var s = NewSession("1-7");
-            Search(s, "pole"); Search(s, "crate"); Search(s, "pebbles", 2);
+            Search(s, "broom"); Search(s, "net"); Search(s, "nest"); Search(s, "newspaper");
             Craft(s, "stone", "stone", CraftOutcome.Success, "flint");
             Check(s.Interact(Spot(s, "crab"), I("long_stick")) == SpotResult.WrongTool, "뾰족하지 않은 막대로 게가 잡힘");
             Craft(s, "long_stick", "flint", CraftOutcome.Success, "tipped_stick");
@@ -742,7 +884,7 @@ namespace Survive.EditorTools
         static void Test_Torch()
         {
             var s = NewSession("1-8");
-            Search(s, "wreck"); Search(s, "pole"); Search(s, "pebbles", 2);
+            Search(s, "socks"); Search(s, "fence"); Search(s, "cairn", 2);
             Check(s.Interact(Spot(s, "tree")) == SpotResult.NeedTool, "맨손으로 진액을 얻을 수 있음");
             Craft(s, "stone", "stone", CraftOutcome.Success, "flint");
             Search(s, "tree", 1, "flint");
@@ -755,7 +897,7 @@ namespace Survive.EditorTools
         static void Test_SOS()
         {
             var s = NewSession("1-9");
-            Search(s, "pebbles", 2); Search(s, "rocks", 2); Search(s, "logs"); Search(s, "crate");
+            Search(s, "stepping", 2); Search(s, "clam", 2); Search(s, "hut"); Search(s, "buoy");
             Craft(s, "pebble", "pebble", CraftOutcome.Success, "letter_s");
             Craft(s, "log", "rope", CraftOutcome.Success, "letter_o");
             Check(!s.IsCleared, "S 하나와 O만으로 해결됨");
@@ -768,7 +910,7 @@ namespace Survive.EditorTools
         static void Test_SOSTrap()
         {
             var s = NewSession("1-9");
-            Search(s, "pebbles", 2);
+            Search(s, "stepping", 2);
             Craft(s, "pebble", "campfire", CraftOutcome.FailureItem, "hot_pebble");
             Check(!s.IsStuck && s.LivesLeft == StageSession.MaxLives - 1, "자갈을 구웠으면(자갈 4개가 다 필요) 목숨 하나로 막아야 함");
         }
@@ -776,7 +918,7 @@ namespace Survive.EditorTools
         static void Test_Raft()
         {
             var s = NewSession("1-10");
-            Search(s, "logs", 3); Search(s, "wreck", 2); Search(s, "crate"); Search(s, "pebbles", 2);
+            Search(s, "dock", 3); Search(s, "picnic", 3); Search(s, "flagpole"); Search(s, "ladder");
             Craft(s, "stone", "stone", CraftOutcome.Success, "flint");
             Search(s, "vines", 2, "flint");
             Craft(s, "vine", "vine", CraftOutcome.Success, "vine_rope");
@@ -793,12 +935,12 @@ namespace Survive.EditorTools
             var s = NewSession("1-2");
             Craft(s, "campfire", "campfire", CraftOutcome.NoReaction);
             Check(s.Inventory.Count(I("campfire")) == 1 && s.LivesLeft == StageSession.MaxLives, "모닥불+모닥불 뒤에 뭔가 바뀜");
-            Search(s, "mast");
+            Search(s, "boat");
             s.Inventory.ForceAdd(I("wet_sail"));
             Craft(s, "wet_sail", "wet_sail", CraftOutcome.NoReaction);
             Check(s.Inventory.Count(I("wet_sail")) == 2, "같은 물건 둘(조합표에 없음)을 붙였는데 재료가 사라짐");
             var t = NewSession("1-1");
-            Search(t, "bush", 2);
+            Search(t, "twig"); Search(t, "nest");
             Craft(t, "branch", "branch", CraftOutcome.Success, "firewood"); // 조합표에 있는 같은 물건 둘은 정상
         }
     }

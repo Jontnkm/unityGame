@@ -101,18 +101,49 @@ namespace Survive.UI
             }
         }
 
+        // ───────── 챕터 ─────────
+        int ChapterCount => content.chapters != null && content.chapters.Count > 0 ? content.chapters.Count : 1;
+        int ChapterIdx => Mathf.Clamp(Progress.Chapter, 0, ChapterCount - 1);
+        ChapterContent ChapterAt(int ch) => content.chapters != null && ch >= 0 && ch < content.chapters.Count ? content.chapters[ch] : null;
+        ChapterContent CurrentChapter => ChapterAt(ChapterIdx);
+        List<StageData> StagesOf(int ch)
+        {
+            var c = ChapterAt(ch);
+            if (c != null && c.stages != null && c.stages.Count > 0) return c.stages;
+            return ch == 0 ? content.stages : new List<StageData>();
+        }
+        /// <summary>지금 챕터의 스테이지들</summary>
+        List<StageData> Stages => StagesOf(ChapterIdx);
+
+        /// <summary>챕터가 열렸는가: 첫 챕터는 늘, 나머지는 앞 챕터를 다 깨고 스테이지가 있을 때</summary>
+        bool ChapterOpen(int ch)
+        {
+            if (ch <= 0) return true;
+            if (StagesOf(ch).Count == 0) return false;
+            foreach (var st in StagesOf(ch - 1)) if (Progress.GetRating(st.stageId) <= 0) return false;
+            return StagesOf(ch - 1).Count > 0;
+        }
+
+        /// <summary>테스트·스냅샷용: 챕터 고르기</summary>
+        public void SelectChapter(int ch) => Progress.Chapter = Mathf.Clamp(ch, 0, ChapterCount - 1);
+
         void ClearAll()
         {
             UIKit.ClearChildren(screenLayer);
             UIKit.ClearChildren(popupLayer);
+            popupShown = false; pendingSay = null;
             UIKit.ClearChildren(dragLayer);
             StopAllCoroutines();
             toastPanel = null;
             camFace = null; camRoot = null; bubble = null; menuRow = null;
             structureViews.Clear(); structureLayer = null;
             bagDrawer = null; drawerDim = null; bagOpen = false; bagButton = null; bagButtonCount = null;
-            floatingToken = null; floatingItem = null; heldItem = null; sceneScroll = null; swipeHint = null;
+            floatingToken = null; floatingItem = null; heldItem = null; swipeHint = null;
             spotViews.Clear(); fxLayer = null;
+            toolGuideShown.Clear(); toolGuideRoutine = null;
+            carouselArea = null; carouselBackdrop = null; carouselDots = null; stageCards.Clear(); posterArt = null;
+            chapterPages = null; chapterDots = null; nextPeek = null; nextPadlock = null; chapterPageList.Clear(); nextLockGroup = null; lockedPage = -1; chapterBusy = false;
+            sceneZoom = null;
         }
 
         // ───────────────────────── 컷씬 ─────────────────────────
@@ -190,9 +221,9 @@ namespace Survive.UI
 
         public void StartStage(int index)
         {
-            stageIndex = Mathf.Clamp(index, 0, content.stages.Count - 1);
+            stageIndex = Mathf.Clamp(index, 0, Stages.Count - 1);
             Progress.CurrentStage = stageIndex;
-            Session = new StageSession(content.stages[stageIndex]);
+            Session = new StageSession(Stages[stageIndex]);
             Session.Message += msg => Say(Mood.Think, msg);
             Session.Crafted += ReactCrafted;
             Session.Cleared += OnCleared;
@@ -229,7 +260,7 @@ namespace Survive.UI
             var header = UIKit.Node(screenLayer, "Header");
             UIKit.Top(header, 16, 84, 40);
             header.offsetMax = new Vector2(-(CamSize + 40), header.offsetMax.y); // 오른쪽은 운수 자리
-            var stageLabel = UIKit.Txt(header, "Stage", $"챕터 1 · {st.stageId}", 38, Color.white, TextAnchor.MiddleLeft, true);
+            var stageLabel = UIKit.Txt(header, "Stage", $"챕터 {ChapterIdx + 1} · {st.stageId}", 38, Color.white, TextAnchor.MiddleLeft, true);
             UIKit.Stretch(stageLabel.rectTransform);
             stageLabel.gameObject.AddComponent<Shadow>().effectColor = new Color(0, 0, 0, 0.6f);
             heartImages.Clear();
@@ -259,7 +290,7 @@ namespace Survive.UI
             RefreshBag();
 
             BuildReactionCam();
-            Music(content.music);
+            Music(CurrentChapter != null && CurrentChapter.music != null ? CurrentChapter.music : content.music);
             SetMood(baseMood);
             if (Application.isPlaying && Session.Stage.introStealItem != null) StartCoroutine(StealIntro());
             else Say(Session.Stage.introMood, Session.Stage.introLine);
@@ -311,17 +342,10 @@ namespace Survive.UI
             SetMood(Mood.Shock);
 
             // 3) 생선을 물고 야자수 꼭대기로. 장면도 그쪽으로 따라간다.
-            float startScroll = sceneScroll != null ? sceneScroll.horizontalNormalizedPosition : 0.5f;
-            float goal = startScroll;
-            if (sceneScroll != null && sceneImage != null)
-            {
-                float w = sceneImage.rect.width, vw = ((RectTransform)sceneScroll.transform).rect.width;
-                if (w > vw) goal = Mathf.Clamp01((target.spot.position.x * w - vw / 2f) / (w - vw));
-            }
+            if (sceneZoom != null) sceneZoom.FocusOn(target.spot.position, 0f, false, 3.5f);
             for (float t = 0; t < 1.0f && gr != null; t += Time.unscaledDeltaTime)
             {
                 float k = t / 1.0f; float e = 1f - (1f - k) * (1f - k);
-                if (sceneScroll != null) sceneScroll.horizontalNormalizedPosition = Mathf.Lerp(startScroll, goal, e);
                 Vector3 to = target.area.position;
                 gr.position = Vector3.Lerp(fishPos, to, e) + new Vector3(0, Mathf.Sin(k * Mathf.PI) * 220 * s, 0);
                 gr.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(k * Mathf.PI * 4f) * 10f);
@@ -578,10 +602,17 @@ namespace Survive.UI
                     Sfx.Play("dig");
                     Punch(v, 1.05f);
                     Burst(v, 6);
-                    ReactProgress();
+                    // 오브젝트마다 정해 둔 한마디가 있으면 그걸로 (예: 소라게가 집게를 휘두른다!)
+                    if (!string.IsNullOrEmpty(spot.progressMessage) && spot.progressMessage != "조금만 더..." && Time.unscaledTime - lastSayTime > 1.2f)
+                        Say(Mood.Think, spot.progressMessage);
+                    else ReactProgress();
                     break;
                 case SpotResult.NeedTool:
-                    Sfx.Play("locked"); Shake(v); SetMood(Mood.Think); break;
+                    Sfx.Play("locked"); Shake(v); SetMood(Mood.Think);
+                    // 도구는 이미 있는데 어떻게 쓰는지 모를 때: 끌어다 대는 시범을 보여준다
+                    if (spot.requiredTool != null && Session.Inventory.Count(spot.requiredTool) > 0)
+                        StartToolGuide(spot.requiredTool, spot, 1.0f);
+                    break;
                 case SpotResult.WrongTool when tool != null && tool.id == "slingshot":
                     Sfx.Play("locked"); Shake(v);
                     Say(Mood.Annoyed, "빈 새총으로 뭘 쏘려고... 돌부터 끼우자.");
@@ -589,7 +620,8 @@ namespace Survive.UI
                 case SpotResult.WrongTool:
                     Sfx.Play("locked"); Shake(v); SetMood(Mood.Annoyed); break;
                 case SpotResult.Empty:
-                    // 다 뒤진 곳: 흔들지 않고 한마디만
+                    // 꽝 오브젝트는 살짝 튀고 한마디. 다 뒤진 곳은 흔들지 않고 한마디만
+                    if (spot.decoy) { Sfx.Play("tap", 0.8f); Punch(v, 1.04f); Burst(v, 4); }
                     SetMood(Mood.Think); break;
                 case SpotResult.BagFull:
                     Sfx.Play("locked"); Shake(v); SetMood(Mood.Shock); break;
@@ -734,6 +766,70 @@ namespace Survive.UI
             if (UsableInScene(item)) ShowFloating(item);
             if (!Application.isPlaying || dragLayer == null || !spotViews.TryGetValue(spot, out var v)) return;
             StartCoroutine(FlyToBag(v, item));
+            // 처음 얻은 도구: 어디에 어떻게 쓰는지 한 번 보여준다
+            if (item.isTool && !toolGuideShown.Contains(item))
+            {
+                var target = Session.Stage.spots.Find(sp => sp.action == SpotAction.UseTool && sp.requiredTool == item && !Session.IsSpotEmpty(sp));
+                if (target != null) { toolGuideShown.Add(item); StartToolGuide(item, target, 1.5f); }
+            }
+        }
+
+        // ───────── 도구 사용 안내 ─────────
+
+        readonly HashSet<ItemData> toolGuideShown = new HashSet<ItemData>();
+        Coroutine toolGuideRoutine;
+
+        void StartToolGuide(ItemData tool, ExploreSpot spot, float delay)
+        {
+            if (!Application.isPlaying || dragLayer == null || tool == null || spot == null) return;
+            // 튜토리얼: 도구 쓰는 시범은 첫 스테이지(1-1)에서만. 이후엔 스스로 알아내는 재미로 둔다.
+            if (stageIndex != 0 || ChapterIdx != 0) return;
+            if (toolGuideRoutine != null) StopCoroutine(toolGuideRoutine);
+            toolGuideRoutine = StartCoroutine(ToolGuide(tool, spot, delay));
+        }
+
+        /// <summary>도구 그림이 손가락과 함께 떠 있는 물건 자리에서 쓸 곳까지 끌려가는 시범 (두 번)</summary>
+        IEnumerator ToolGuide(ItemData tool, ExploreSpot spot, float delay)
+        {
+            yield return new WaitForSecondsRealtime(delay);
+            if (Session == null || Session.IsCleared || Session.IsSpotEmpty(spot) || Session.Inventory.Count(tool) == 0) yield break;
+            if (!spotViews.TryGetValue(spot, out var v) || v.area == null) yield break;
+            if (floatingItem != tool) ShowFloating(tool);
+            if (bagOpen) SetBag(false);
+            if (sceneZoom != null) sceneZoom.FocusOn(spot.position, 0f, false, 4f);
+            Say(Mood.Think, $"{Josa(tool.displayName, "을", "를")} 끌어다 {spot.label}에 대 보자!");
+            yield return new WaitForSecondsRealtime(0.7f);
+            for (int rep = 0; rep < 2 && v.area != null && dragLayer != null; rep++)
+            {
+                var ghost = UIKit.Img(dragLayer, "GuideTool", new Color(1, 1, 1, 0f), tool.icon);
+                ghost.raycastTarget = false;
+                var gr = ghost.rectTransform;
+                gr.sizeDelta = new Vector2(150, 150);
+                var finger = UIKit.Panel(gr, "Finger", new Color(1f, 1f, 1f, 0f), 3f);
+                finger.raycastTarget = false;
+                UIKit.Box(finger.rectTransform, new Vector2(0.75f, 0.2f), Vector2.zero, new Vector2(60, 60));
+                var fo = finger.gameObject.AddComponent<Outline>(); fo.effectColor = UIKit.Accent; fo.effectDistance = new Vector2(4, -4);
+                Vector3 from = floatingToken != null && floatingToken.gameObject.activeInHierarchy ? floatingToken.position
+                    : bagButton != null ? bagButton.position : dragLayer.position;
+                const float dur = 1.3f;
+                for (float t = 0; t < dur && gr != null && v.area != null; t += Time.unscaledDeltaTime)
+                {
+                    float k = Mathf.Clamp01((t - 0.2f) / (dur - 0.45f));
+                    float e = k * k * (3f - 2f * k);
+                    Vector3 to = v.area.TransformPoint(v.area.rect.center);
+                    float lift = Mathf.Sin(e * Mathf.PI) * 120f * root.lossyScale.y;
+                    gr.position = Vector3.Lerp(from, to, e) + new Vector3(0, lift, 0);
+                    float a = t < 0.2f ? t / 0.2f : t > dur - 0.25f ? (dur - t) / 0.25f : 1f;
+                    ghost.color = new Color(1, 1, 1, 0.85f * a);
+                    finger.color = new Color(1, 1, 1, 0.9f * a);
+                    finger.rectTransform.localScale = Vector3.one * (t < 0.2f ? 1.25f - t : 1f);
+                    yield return null;
+                }
+                if (gr != null) UIKit.Kill(gr.gameObject);
+                if (fxLayer != null && v.area != null) yield return Sparkle(v);
+                yield return new WaitForSecondsRealtime(0.25f);
+            }
+            toolGuideRoutine = null;
         }
 
         IEnumerator FlyToBag(SpotView v, ItemData item)
@@ -822,17 +918,14 @@ namespace Survive.UI
 
         void BuildCraftPanel()
         {
-            var panel = UIKit.Panel(bagDrawer, "CraftPanel", Color.white);
-            UIKit.Top(panel.rectTransform, 120, 280, 32);
-            AddOutline(panel.gameObject);
-
-            var label = UIKit.Txt(panel.transform, "Label", "조합대 · 재료 두 개를 탭하거나 끌어다 놓으세요", 30, UIKit.Sub, TextAnchor.MiddleLeft);
-            UIKit.Top(label.rectTransform, 12, 50, 30);
+            // 작은 가방 창 위쪽: [재료] + [재료] [조합하기]. 물건을 탭하면 칸에 올라간다.
+            var panel = UIKit.Node(bagDrawer, "CraftPanel");
+            UIKit.Top(panel, 46, 170, 24);
 
             for (int i = 0; i < 2; i++)
             {
                 var slot = UIKit.Panel(panel.transform, "Slot" + i, UIKit.Hex("ECECE9"));
-                UIKit.Box(slot.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-380 + i * 250, -24), new Vector2(180, 180));
+                UIKit.Box(slot.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-380 + i * 190, 0), new Vector2(150, 150));
                 slot.raycastTarget = true;
                 int idx = i;
                 var b = slot.gameObject.AddComponent<Button>();
@@ -840,20 +933,20 @@ namespace Survive.UI
                 craftSlotRects[i] = slot.rectTransform;
 
                 var icon = UIKit.Img(slot.transform, "Icon", Color.white);
-                UIKit.Stretch(icon.rectTransform, 22, 46, 22, 10);
+                UIKit.Stretch(icon.rectTransform, 18, 40, 18, 8);
                 icon.preserveAspect = true;
                 craftSlotIcons[i] = icon;
 
                 var name = UIKit.Txt(slot.transform, "Name", "", 26, UIKit.Ink, TextAnchor.MiddleCenter, true);
-                UIKit.Bottom(name.rectTransform, 6, 40, 4);
+                UIKit.Bottom(name.rectTransform, 4, 36, 2);
                 craftSlotLabels[i] = name;
             }
 
-            var plus = UIKit.Txt(panel.transform, "Plus", "+", 64, UIKit.Sub, TextAnchor.MiddleCenter, true);
-            UIKit.Box(plus.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-255, -24), new Vector2(70, 100));
+            var plus = UIKit.Txt(panel.transform, "Plus", "+", 56, UIKit.Sub, TextAnchor.MiddleCenter, true);
+            UIKit.Box(plus.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-285, 0), new Vector2(50, 90));
 
-            craftButton = UIKit.Btn(panel.transform, "CraftButton", "조합하기", DoCraft, UIKit.Dark, Color.white, 46);
-            UIKit.Box((RectTransform)craftButton.transform, new Vector2(0.5f, 0.5f), new Vector2(250, -24), new Vector2(420, 150));
+            craftButton = UIKit.Btn(panel.transform, "CraftButton", "조합하기", DoCraft, UIKit.Dark, Color.white, 42);
+            UIKit.Box((RectTransform)craftButton.transform, new Vector2(0.5f, 0.5f), new Vector2(30, 0), new Vector2(280, 120));
 
             RefreshCraftSlots();
         }
@@ -955,11 +1048,22 @@ namespace Survive.UI
         void Update()
         {
             if (dragGhost == null) return;
-            var pointer = UnityEngine.InputSystem.Pointer.current;
-            bool pressed = pointer != null && pointer.press.isPressed;
+            bool pressed = AnyPointerPressed();
             if (pressed) { releasedFrames = 0; return; }
             if (++releasedFrames < 3) return; // 정상 놓기가 먼저 처리될 시간을 준다
             EndItemDrag(dragItem, lastDragEvent);
+        }
+
+        /// <summary>마우스·터치·펜 중 하나라도 눌려 있는가 (마지막으로 쓴 장치만 보면 터치 중에 잘못 놓일 수 있다)</summary>
+        static bool AnyPointerPressed()
+        {
+            var m = UnityEngine.InputSystem.Mouse.current;
+            if (m != null && m.leftButton.isPressed) return true;
+            var ts = UnityEngine.InputSystem.Touchscreen.current;
+            if (ts != null) foreach (var t in ts.touches) if (t.press.isPressed) return true;
+            var pen = UnityEngine.InputSystem.Pen.current;
+            if (pen != null && pen.tip.isPressed) return true;
+            return false;
         }
 
         public void BeginItemDrag(ItemData item, PointerEventData e)
@@ -973,6 +1077,8 @@ namespace Survive.UI
             releasedFrames = 0;
             dragGhost.sizeDelta = new Vector2(170, 170);
             HighlightStructures(true);
+            // 끌기 = 장면에 쓰기: 작은 가방 창을 바로 내려서 장면이 다 보이게 한다
+            if (bagOpen) SetBag(false);
             MoveItemDrag(e);
         }
 
@@ -1018,16 +1124,17 @@ namespace Survive.UI
 
         void BuildBagPanel()
         {
+            // 작은 가방 창 아래쪽: 물건 칸 (탭 = 조합칸에 올리기, 끌기 = 장면에 바로 쓰기)
             var panel = UIKit.Node(bagDrawer, "BagPanel");
-            UIKit.Top(panel, 430, 560, 32);
+            UIKit.Top(panel, 224, 330, 24);
 
-            var title = UIKit.Txt(panel, "Title", "가방 · 끌어서 장면에 쓰기", 36, UIKit.Ink, TextAnchor.MiddleLeft, true);
-            UIKit.Top(title.rectTransform, 0, 56, 8);
-            bagCountText = UIKit.Txt(panel, "Count", "", 30, UIKit.Sub, TextAnchor.MiddleRight);
-            UIKit.Top(bagCountText.rectTransform, 0, 56, 8);
+            var title = UIKit.Txt(panel, "Title", "탭: 조합칸에 올리기 · 끌기: 장면에 쓰기", 28, UIKit.Sub, TextAnchor.MiddleLeft, true);
+            UIKit.Top(title.rectTransform, 0, 40, 10);
+            bagCountText = UIKit.Txt(panel, "Count", "", 28, UIKit.Sub, TextAnchor.MiddleRight, true);
+            UIKit.Top(bagCountText.rectTransform, 0, 40, 10);
 
             bagGrid = UIKit.Node(panel, "Grid");
-            UIKit.Top(bagGrid, 64, 376);
+            UIKit.Top(bagGrid, 44, 286);
         }
 
         void RefreshBag()
@@ -1044,7 +1151,7 @@ namespace Survive.UI
             int cells = Mathf.Min(10, Mathf.Max(capacityCells, list.Count));
             bool plusCell = CanExpandBag && cells < 10;
             if (plusCell) cells++;
-            const float cell = 180, gap = 16;
+            const float cell = 138, gap = 12;
             float left = -(5 * cell + 4 * gap) / 2f + cell / 2f;
 
             for (int i = 0; i < cells; i++)
@@ -1058,10 +1165,10 @@ namespace Survive.UI
                     plus.raycastTarget = true;
                     var po = plus.gameObject.AddComponent<Outline>();
                     po.effectColor = UIKit.Hex("EF9F27"); po.effectDistance = new Vector2(3, -3);
-                    var pt = UIKit.Txt(plus.transform, "Plus", "+", 84, UIKit.Hex("BA7517"), TextAnchor.MiddleCenter, true);
+                    var pt = UIKit.Txt(plus.transform, "Plus", "+", 64, UIKit.Hex("BA7517"), TextAnchor.MiddleCenter, true);
                     UIKit.Stretch(pt.rectTransform, 0, 30, 0, 0);
                     var pl = UIKit.Txt(plus.transform, "Label", "칸 늘리기", 24, UIKit.Hex("BA7517"), TextAnchor.MiddleCenter, true);
-                    UIKit.Bottom(pl.rectTransform, 8, 36, 4);
+                    UIKit.Bottom(pl.rectTransform, 6, 32, 2);
                     var pb = plus.gameObject.AddComponent<Button>();
                     pb.onClick.AddListener(ShowBagExpand);
                     continue;
@@ -1089,11 +1196,13 @@ namespace Survive.UI
                 else AddOutline(slot.gameObject);
 
                 var icon = UIKit.Img(slot.transform, "Icon", Color.white, item.icon);
-                UIKit.Stretch(icon.rectTransform, 24, 48, 24, 12);
-                var name = UIKit.Txt(slot.transform, "Name", item.displayName, 24, UIKit.Ink, TextAnchor.MiddleCenter);
-                UIKit.Bottom(name.rectTransform, 6, 38, 4);
-                var cnt = UIKit.Txt(slot.transform, "Count", item.isStructure ? "설치" : count.ToString(), 26, UIKit.Sub, TextAnchor.UpperRight, true);
-                UIKit.Stretch(cnt.rectTransform, 8, 8, 14, 8);
+                UIKit.Stretch(icon.rectTransform, 16, 38, 16, 8);
+                var name = UIKit.Txt(slot.transform, "Name", item.displayName, 24, UIKit.Ink, TextAnchor.MiddleCenter, true);
+                name.resizeTextForBestFit = true; name.resizeTextMinSize = 18; name.resizeTextMaxSize = 24;
+                name.horizontalOverflow = HorizontalWrapMode.Overflow;
+                UIKit.Bottom(name.rectTransform, 4, 32, 4);
+                var cnt = UIKit.Txt(slot.transform, "Count", item.isStructure ? "설치" : count.ToString(), 24, UIKit.Sub, TextAnchor.UpperRight, true);
+                UIKit.Stretch(cnt.rectTransform, 6, 6, 12, 6);
 
                 var view = slot.gameObject.AddComponent<ItemSlotView>();
                 view.item = item;
@@ -1129,9 +1238,14 @@ namespace Survive.UI
 
         // ───────────────────────── 팝업 ─────────────────────────
 
+        bool popupShown;
+
         RectTransform OpenPopup(string name, Vector2 size, Color cardColor, bool tapOutsideToClose)
         {
             UIKit.ClearChildren(popupLayer);
+            popupShown = true;
+            HideBubble();
+            CloseMenu();
             var dim = UIKit.Img(popupLayer, name + "_Dim", UIKit.Dim);
             UIKit.Stretch(dim.rectTransform);
             dim.raycastTarget = true;
@@ -1150,6 +1264,8 @@ namespace Survive.UI
         public void ClosePopup()
         {
             UIKit.ClearChildren(popupLayer);
+            popupShown = false;
+            FlushPendingSay();
         }
 
         /// <summary>조합 결과(성공작·실패작)를 그림으로 크게 한 번 보여준다</summary>
@@ -1353,7 +1469,7 @@ namespace Survive.UI
             // 끼룩이 평가
             int rating = Session.Rating;
             bool newBest = Progress.SetRating(st.stageId, rating);
-            Progress.MarkCleared(stageIndex, content.stages.Count);
+            Progress.MarkCleared(stageIndex, Stages.Count);
             for (int k = 0; k < 3; k++)
             {
                 var face = UIKit.Img(card, "Rating" + k, Color.white, k < rating ? content.ratingOn : content.ratingOff);
@@ -1370,7 +1486,7 @@ namespace Survive.UI
             var jt = UIKit.Txt(journal.transform, "Text", st.journalEntry, 38, UIKit.Hex("3F3F3C"), TextAnchor.UpperLeft);
             UIKit.Top(jt.rectTransform, 80, 210, 36);
 
-            bool last = stageIndex + 1 >= content.stages.Count;
+            bool last = stageIndex + 1 >= Stages.Count;
             var retry = UIKit.Btn(card, "Replay", rating < 3 ? "다시하기 (끼룩이 3마리 도전)" : "다시하기", () => StartStage(stageIndex),
                 UIKit.Hex("ECECE9"), UIKit.Ink, 34);
             var rr = (RectTransform)retry.transform;
@@ -1378,7 +1494,7 @@ namespace Survive.UI
             rr.offsetMin = new Vector2(48, 48); rr.offsetMax = new Vector2(-10, 198);
             var next = UIKit.Btn(card, "Next", last ? "엔딩 보기" : "계속", () =>
             {
-                if (last) PlayCutscene(content.ending, ShowStageSelect);
+                if (last) PlayCutscene(CurrentChapter != null && CurrentChapter.ending != null && CurrentChapter.ending.Count > 0 ? CurrentChapter.ending : content.ending, ShowChapterSelect);
                 else ShowStageSelect();
             }, UIKit.Dark, Color.white, 46);
             var nr = (RectTransform)next.transform;

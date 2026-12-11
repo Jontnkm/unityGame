@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: accd970c5f9aa454592a692ae5458c0c, type: 3}
+  m_Name: Item_magnet
+  m_EditorClassIdentifier: Assembly-CSharp::Survive.ItemData
+  id: magnet
+  displayName: "\uB0C9\uC7A5\uACE0 \uC790\uC11D"
+  description: "\uBC84\uB824\uC9C4 \uB0C9\uC7A5\uACE0 \uBB38\uC5D0 \uBD99\uC5B4 \uC788\uB358 \uC790\uC11D. \uC1E0\uBD99\uC774\uB97C \uB04C\uC5B4\uB2F9\uAE34\uB2E4."
+  icon: {fileID: 21300000, guid: f41be246a62b2834ab819c723bc31a44, type: 3}
+  isStructure: 0
+  isFailure: 0
+  isTool: 0

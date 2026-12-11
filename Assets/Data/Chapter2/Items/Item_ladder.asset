@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: accd970c5f9aa454592a692ae5458c0c, type: 3}
+  m_Name: Item_ladder
+  m_EditorClassIdentifier: Assembly-CSharp::Survive.ItemData
+  id: ladder
+  displayName: "\uC0AC\uB2E4\uB9AC"
+  description: "\uC0AC\uB2E4\uB9AC \uB2E4\uB9AC\uB97C \uB2E4\uC2DC \uAC70\uB46C \uC654\uB2E4. \uB192\uC740 \uB370 \uC624\uB974\uB294 \uB370\uB294 \uBB38\uC81C\uC5C6\uB2E4."
+  icon: {fileID: 21300000, guid: b30b3c289a26a4e4b9910ce76a7ee646, type: 3}
+  isStructure: 0
+  isFailure: 0
+  isTool: 1

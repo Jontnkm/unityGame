@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c472b96d797289d4fb150e0ee7f6e654, type: 3}
+  m_Name: Recipe_boiling_water
+  m_EditorClassIdentifier: Assembly-CSharp::Survive.RecipeData
+  a: {fileID: 11400000, guid: deec58804e68618448041701fee81f9f, type: 2}
+  b: {fileID: 11400000, guid: 5830e380b4533f14f8d648d6ad8004d6, type: 2}
+  result: {fileID: 11400000, guid: fb8de168f163de34688f1396a119376a, type: 2}

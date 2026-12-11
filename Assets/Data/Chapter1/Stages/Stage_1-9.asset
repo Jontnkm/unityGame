@@ -31,10 +31,26 @@ MonoBehaviour:
   - item: {fileID: 11400000, guid: b75509cd517bd2e4995fc47c85132cfc, type: 2}
     count: 1
   spots:
-  - id: pebbles
-    label: "\uC790\uAC08\uBC2D"
-    position: {x: 0.12, y: 0.58}
-    size: {x: 0.26, y: 0.22}
+  - id: plane
+    label: "\uBE44\uD589\uAE30 \uADF8\uB9BC\uC790"
+    position: {x: 0.68, y: 0.73}
+    size: {x: 0.18, y: 0.1}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 0
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 1
+    finds: []
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uBE44\uD589\uAE30 \uADF8\uB9BC\uC790! \uC704\uB97C \uBD10\uB3C4 \uB108\uBB34 \uB192\uB2E4."
+  - id: stepping
+    label: "\uC9D5\uAC80\uB2E4\uB9AC"
+    position: {x: 0.09, y: 0.42}
+    size: {x: 0.18, y: 0.42}
     action: 0
     tapsPerFind: 1
     requiredTool: {fileID: 0}
@@ -42,16 +58,17 @@ MonoBehaviour:
     fx: 4
     removeOnEmpty: 0
     removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 0
     finds:
     - {fileID: 11400000, guid: cb9866c9ef4cb3b4da5a65e05cf60431, type: 2}
     - {fileID: 11400000, guid: cb9866c9ef4cb3b4da5a65e05cf60431, type: 2}
     lockedMessage: 
     progressMessage: "\uC870\uAE08\uB9CC \uB354..."
-    emptyMessage: "\uB354 \uC774\uC0C1 \uC544\uBB34\uAC83\uB3C4 \uC5C6\uB124."
-  - id: rocks
-    label: "\uBC14\uC704 \uBB34\uB354\uAE30"
-    position: {x: 0.15, y: 0.22}
-    size: {x: 0.3, y: 0.3}
+    emptyMessage: "\uC791\uC740 \uB3CC\uC740 \uB2E4 \uBE7C \uC654\uB2E4. \uAC74\uB108\uAE34 \uC544\uC9C1 \uAD1C\uCC2E\uB2E4."
+  - id: clam
+    label: "\uCEE4\uB2E4\uB780 \uC870\uAC1C"
+    position: {x: 0.115, y: 0.755}
+    size: {x: 0.17, y: 0.2}
     action: 1
     tapsPerFind: 2
     requiredTool: {fileID: 0}
@@ -59,32 +76,34 @@ MonoBehaviour:
     fx: 4
     removeOnEmpty: 0
     removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 0
     finds:
     - {fileID: 11400000, guid: cb9866c9ef4cb3b4da5a65e05cf60431, type: 2}
     - {fileID: 11400000, guid: cb9866c9ef4cb3b4da5a65e05cf60431, type: 2}
     lockedMessage: 
-    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
-    emptyMessage: "\uB354 \uC774\uC0C1 \uC544\uBB34\uAC83\uB3C4 \uC5C6\uB124."
-  - id: logs
-    label: "\uD1B5\uB098\uBB34 \uB354\uBBF8"
-    position: {x: 0.83, y: 0.58}
-    size: {x: 0.32, y: 0.28}
-    action: 0
-    tapsPerFind: 1
+    progressMessage: "\uC870\uAC1C\uAC00 \uC785\uC744 \uB2E4\uBB3C\uB824\uACE0 \uD55C\uB2E4!"
+    emptyMessage: "\uC870\uAC1C\uAC00 \uC785\uC744 \uAFB9 \uB2E4\uBB3C\uC5C8\uB2E4... \uB294 \uAE30\uBD84\uC774\uB2E4."
+  - id: hut
+    label: "\uBB34\uB108\uC9C4 \uC624\uB450\uB9C9"
+    position: {x: 0.88, y: 0.64}
+    size: {x: 0.26, y: 0.32}
+    action: 1
+    tapsPerFind: 2
     requiredTool: {fileID: 0}
     transforms: []
     fx: 2
     removeOnEmpty: 0
     removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 0
     finds:
     - {fileID: 11400000, guid: 96fc881bbbe75fc4a8f9578cdec127bd, type: 2}
     lockedMessage: 
-    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
-    emptyMessage: "\uB354 \uC774\uC0C1 \uC544\uBB34\uAC83\uB3C4 \uC5C6\uB124."
-  - id: crate
-    label: "\uB098\uBB34 \uC0C1\uC790"
-    position: {x: 0.86, y: 0.21}
-    size: {x: 0.2, y: 0.27}
+    progressMessage: "\uBB34\uB108\uC9C4 \uC624\uB450\uB9C9\uC5D0\uC11C \uD1B5\uB098\uBB34\uB97C \uBE7C\uB0B4\uB294 \uC911..."
+    emptyMessage: "\uB0A8\uC740 \uAC74 \uC794\uAC00\uC9C0\uBFD0\uC774\uB2E4."
+  - id: buoy
+    label: "\uAD6C\uBA85 \uD29C\uBE0C \uB9D0\uB69D"
+    position: {x: 0.93, y: 0.285}
+    size: {x: 0.12, y: 0.29}
     action: 1
     tapsPerFind: 2
     requiredTool: {fileID: 0}
@@ -92,11 +111,92 @@ MonoBehaviour:
     fx: 2
     removeOnEmpty: 0
     removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 0
     finds:
     - {fileID: 11400000, guid: db8dbee78357ff341b53dfe72f5b6dbf, type: 2}
     lockedMessage: 
+    progressMessage: "\uB9D0\uB69D\uC5D0 \uBB36\uC778 \uBC27\uC904\uC744 \uD478\uB294 \uC911..."
+    emptyMessage: "\uAD6C\uBA85 \uD29C\uBE0C\uB294 \uB0A8\uACA8 \uB450\uC790. \uD639\uC2DC \uBAA8\uB974\uB2C8\uAE4C."
+  - id: gull
+    label: "\uAC08\uB9E4\uAE30"
+    position: {x: 0.25, y: 0.85}
+    size: {x: 0.06, y: 0.07}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 0
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 1
+    finds: []
+    lockedMessage: 
     progressMessage: "\uC870\uAE08\uB9CC \uB354..."
-    emptyMessage: "\uB354 \uC774\uC0C1 \uC544\uBB34\uAC83\uB3C4 \uC5C6\uB124."
+    emptyMessage: "\uAC08\uB9E4\uAE30\uAC00 \uBE44\uD589\uAE30\uB97C \uCCD0\uB2E4\uBCF8\uB2E4. \uB098\uB3C4 \uBCF8\uB2E4."
+  - id: crab
+    label: "\uAC8C"
+    position: {x: 0.75, y: 0.16}
+    size: {x: 0.08, y: 0.07}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 0
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 1
+    finds: []
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uAC8C\uAC00 \uC606\uC73C\uB85C \uC9C0\uB098\uAC04\uB2E4. \uBC14\uBE60 \uBCF4\uC778\uB2E4."
+  - id: coconut
+    label: "\uCF54\uCF54\uB11B"
+    position: {x: 0.83, y: 0.47}
+    size: {x: 0.06, y: 0.07}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 2
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 1
+    finds: []
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uCF54\uCF54\uB11B. O\uB85C \uC4F0\uAE30\uC5D4 \uB108\uBB34 \uC791\uB2E4."
+  - id: conch
+    label: "\uCEE4\uB2E4\uB780 \uC18C\uB77C"
+    position: {x: 0.17, y: 0.15}
+    size: {x: 0.1, y: 0.1}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 0
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 1
+    finds: []
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uCEE4\uB2E4\uB780 \uC18C\uB77C. \uD655\uC131\uAE30\uB85C \uC4F0\uBA74 \uB4E4\uB9B4\uAE4C?"
+  - id: flower
+    label: "\uD788\uBE44\uC2A4\uCEE4\uC2A4"
+    position: {x: 0.04, y: 0.13}
+    size: {x: 0.08, y: 0.12}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 1
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    decoy: 1
+    finds: []
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uAF43\uC774 \uC608\uC058\uB2E4. \uBA38\uB9AC\uC5D0 \uAF42\uC744\uAE4C... \uB9D0\uC790."
   structurePlaces:
   - item: {fileID: 11400000, guid: 0bf16aa0feecdd14b81b5363abc07282, type: 2}
     position: {x: 0.45, y: 0.2}
@@ -119,5 +219,5 @@ MonoBehaviour:
   goldReward: 100
   background: {fileID: 21300000, guid: 3448f0ebe71096a428a1c5a13923fe42, type: 3}
   lockedThumb: {fileID: 21300000, guid: d76db59842b147c489cc74207e977880, type: 3}
-  cleanBackground: {fileID: 0}
+  cleanBackground: {fileID: 21300000, guid: 62cbf9603254da24bb345ca0da43d525, type: 3}
   solvedImage: {fileID: 21300000, guid: 7845f0a927ef9d543b9f3db80e325736, type: 3}

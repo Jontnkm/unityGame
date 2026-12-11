@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: accd970c5f9aa454592a692ae5458c0c, type: 3}
+  m_Name: Item_mug
+  m_EditorClassIdentifier: Assembly-CSharp::Survive.ItemData
+  id: mug
+  displayName: "\uBA38\uADF8\uCEF5"
+  description: "\uC7A5\uB3C5 \uB69C\uAED1 \uC704\uC5D0 \uB193\uC5EC \uC788\uB358 \uBA38\uADF8\uCEF5. \uBB54\uAC00\uB97C \uB2F4\uC544 \uC62C \uC218 \uC788\uB2E4."
+  icon: {fileID: 21300000, guid: 9e838c5ec406c344ebec9928f6d81572, type: 3}
+  isStructure: 0
+  isFailure: 0
+  isTool: 0

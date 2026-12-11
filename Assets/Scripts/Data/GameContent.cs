@@ -23,6 +23,25 @@ namespace Survive
         public AudioClip clip;
     }
 
+    /// <summary>챕터 하나: 이름, 포스터, 스테이지, 오프닝·엔딩 컷</summary>
+    [System.Serializable]
+    public class ChapterContent
+    {
+        public string name;
+        public string tagline;
+        public Sprite poster;
+        [Tooltip("챕터 1 스테이지 (예전 코드·테스트 호환용. chapters[0].stages와 같다)")]
+        public List<StageData> stages = new List<StageData>();
+        [Tooltip("챕터 순서대로")]
+        public List<ChapterContent> chapters = new List<ChapterContent>();
+        [Tooltip("챕터에 처음 들어갈 때 보는 컷 (챕터 1은 프롤로그)")]
+        public List<Cut> opening = new List<Cut>();
+        public List<Cut> ending = new List<Cut>();
+        [Tooltip("스테이지 배경음 (비우면 기본 배경음)")]
+        public AudioClip music;
+        [TextArea] public string credits;
+    }
+
     /// <summary>
     /// 게임 전체 콘텐츠 묶음: 폰트, 스테이지 순서, 프롤로그와 엔딩 컷.
     /// 게임 씬의 GameRoot가 이 에셋 하나만 참조한다.
@@ -33,11 +52,17 @@ namespace Survive
         public string gameTitle = "생존일지";
         public Font regularFont;
         public Font boldFont;
+        [Tooltip("챕터 1 스테이지 (예전 코드·테스트 호환용. chapters[0].stages와 같다)")]
         public List<StageData> stages = new List<StageData>();
+        [Tooltip("챕터 순서대로")]
+        public List<ChapterContent> chapters = new List<ChapterContent>();
         public List<Cut> prologue = new List<Cut>();
         public List<Cut> ending = new List<Cut>();
         [Tooltip("타이틀 화면 그림")]
         public Sprite titleArt;
+
+        [Tooltip("챕터 선택 화면의 영화 포스터 (챕터 순서대로)")]
+        public List<Sprite> chapterPosters = new List<Sprite>();
 
         [Header("로딩 화면")]
         public Sprite loadingArt;

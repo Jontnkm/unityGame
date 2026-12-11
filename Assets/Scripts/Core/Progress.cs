@@ -20,28 +20,68 @@ namespace Survive
         public static void ResetMemory()
         {
             memGold = 0;
-            memStage = 0;
             memFound.Clear();
-            memUnlocked = 0;
+            memUnlockedBy.Clear();
+            memPendingBy.Clear();
+            memStageBy.Clear();
             memRating.Clear();
-            memPendingUnlock = -1;
+            memFlags.Clear();
+            memChapter = 0;
             memBagBonus = 0; memBagAds = 0;
+        }
+
+        // ───────── 챕터 ─────────
+        // 스테이지 잠금·이어하기 위치는 챕터마다 따로 저장한다.
+        // 챕터 1은 예전 저장 키를 그대로 써서 기존 진행이 이어진다.
+
+        static int memChapter;
+        static readonly Dictionary<int, int> memUnlockedBy = new Dictionary<int, int>();
+        static readonly Dictionary<int, int> memPendingBy = new Dictionary<int, int>();
+        static readonly Dictionary<int, int> memStageBy = new Dictionary<int, int>();
+        static readonly HashSet<string> memFlags = new HashSet<string>();
+
+        /// <summary>지금 고른 챕터 (0부터)</summary>
+        public static int Chapter
+        {
+            get => InMemory ? memChapter : PlayerPrefs.GetInt("chapter", 0);
+            set
+            {
+                if (InMemory) { memChapter = value; return; }
+                PlayerPrefs.SetInt("chapter", value);
+                PlayerPrefs.Save();
+            }
+        }
+
+        static string Key(string baseKey) => Chapter == 0 ? baseKey : $"{baseKey}_c{Chapter + 1}";
+
+        static int MemGet(Dictionary<int, int> d, int fallback) => d.TryGetValue(Chapter, out var v) ? v : fallback;
+
+        /// <summary>한 번만 보는 연출 기록 (챕터 해금 연출, 챕터 오프닝 등)</summary>
+        public static bool GetFlag(string name)
+        {
+            if (InMemory) return memFlags.Contains(name);
+            return PlayerPrefs.GetInt("flag_" + name, 0) == 1;
+        }
+
+        public static void SetFlag(string name)
+        {
+            if (InMemory) { memFlags.Add(name); return; }
+            PlayerPrefs.SetInt("flag_" + name, 1);
+            PlayerPrefs.Save();
         }
 
         // ───────── 스테이지 잠금과 평가 ─────────
 
-        static int memUnlocked;
         static readonly Dictionary<string, int> memRating = new Dictionary<string, int>();
-        static int memPendingUnlock = -1;
 
         /// <summary>열린 스테이지 중 가장 뒤 번호 (0부터). 처음엔 0 = 첫 스테이지만 열림</summary>
         public static int UnlockedStage
         {
-            get => InMemory ? memUnlocked : PlayerPrefs.GetInt("unlocked", 0);
+            get => InMemory ? MemGet(memUnlockedBy, 0) : PlayerPrefs.GetInt(Key("unlocked"), 0);
             set
             {
-                if (InMemory) { memUnlocked = value; return; }
-                PlayerPrefs.SetInt("unlocked", value);
+                if (InMemory) { memUnlockedBy[Chapter] = value; return; }
+                PlayerPrefs.SetInt(Key("unlocked"), value);
                 PlayerPrefs.Save();
             }
         }
@@ -49,11 +89,11 @@ namespace Survive
         /// <summary>스테이지 선택 화면에서 자물쇠 깨지는 연출을 보여줄 스테이지 (-1이면 없음)</summary>
         public static int PendingUnlock
         {
-            get => InMemory ? memPendingUnlock : PlayerPrefs.GetInt("pendingUnlock", -1);
+            get => InMemory ? MemGet(memPendingBy, -1) : PlayerPrefs.GetInt(Key("pendingUnlock"), -1);
             set
             {
-                if (InMemory) { memPendingUnlock = value; return; }
-                PlayerPrefs.SetInt("pendingUnlock", value);
+                if (InMemory) { memPendingBy[Chapter] = value; return; }
+                PlayerPrefs.SetInt(Key("pendingUnlock"), value);
                 PlayerPrefs.Save();
             }
         }
@@ -136,15 +176,14 @@ namespace Survive
         /// <summary>이어하기로 시작할 스테이지 번호 (0부터)</summary>
         public static int CurrentStage
         {
-            get => InMemory ? memStage : PlayerPrefs.GetInt("stage", 0);
+            get => InMemory ? MemGet(memStageBy, 0) : PlayerPrefs.GetInt(Key("stage"), 0);
             set
             {
-                if (InMemory) { memStage = value; return; }
-                PlayerPrefs.SetInt("stage", value);
+                if (InMemory) { memStageBy[Chapter] = value; return; }
+                PlayerPrefs.SetInt(Key("stage"), value);
                 PlayerPrefs.Save();
             }
         }
-        static int memStage;
 
         public static bool SpendGold(int amount)
         {

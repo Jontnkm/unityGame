@@ -106,7 +106,7 @@ namespace Survive.UI
             ar.pivot = new Vector2(0.5f, 0);
             ar.offsetMin = new Vector2(30, 30); ar.offsetMax = new Vector2(-10, 170);
             AddIcon(ad.transform, content.iconAd, new Vector2(60, 0));
-            var free = UIKit.Txt(ad.transform, "Free", "무료", 24, Color.white, TextAnchor.UpperRight, true);
+            var free = UIKit.Txt(ad.transform, "Free", "무료", 28, Color.white, TextAnchor.UpperRight, true);
             UIKit.Stretch(free.rectTransform, 0, 0, 18, 8);
 
             bool canPay = Progress.Gold >= gold;

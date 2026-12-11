@@ -83,6 +83,8 @@ namespace Survive.UI
         {
             if (bubble == null || string.IsNullOrEmpty(line)) return;
             SetMood(mood);
+            // 팝업이 떠 있으면 말풍선이 팝업 뒤로 비쳐 보이므로, 닫힐 때까지 미뤄 둔다
+            if (popupShown && Application.isPlaying) { pendingSay = line; pendingMood = mood; return; }
             lastSayTime = Time.unscaledTime;
             bubbleText.text = line;
             // 글 길이에 맞춰 말풍선 높이 조절 (두 줄까지)
@@ -95,6 +97,26 @@ namespace Survive.UI
             if (!Application.isPlaying) return;
             if (bubbleRoutine != null) StopCoroutine(bubbleRoutine);
             bubbleRoutine = StartCoroutine(BubbleRoutine(Mathf.Clamp(1.6f + line.Length * 0.06f, 2.2f, 4.2f)));
+        }
+
+        string pendingSay;
+        Mood pendingMood;
+
+        /// <summary>말풍선을 바로 숨긴다 (팝업이 뜰 때)</summary>
+        void HideBubble()
+        {
+            if (bubble == null) return;
+            if (bubbleRoutine != null) { StopCoroutine(bubbleRoutine); bubbleRoutine = null; }
+            bubble.gameObject.SetActive(false);
+            bubble.localScale = Vector3.one;
+        }
+
+        /// <summary>팝업이 닫히면 미뤄 둔 한마디를 꺼낸다</summary>
+        void FlushPendingSay()
+        {
+            if (pendingSay == null) return;
+            var line = pendingSay; pendingSay = null;
+            Say(pendingMood, line);
         }
 
         IEnumerator BubbleRoutine(float hold)

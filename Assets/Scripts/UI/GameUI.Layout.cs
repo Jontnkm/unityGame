@@ -6,13 +6,15 @@ using UnityEngine.UI;
 namespace Survive.UI
 {
     /// <summary>
-    /// 플레이 화면 배치: 탐색 장면이 화면 전체를 채우고 좌우로 밀어 둘러본다.
+    /// 플레이 화면 배치: 탐색 장면이 위·아래 띠 사이를 채우고, 끌어서 상하좌우로 둘러보고
+    /// 두 손가락(에디터는 휠)으로 확대·축소한다.
     /// 가방은 아래 버튼으로 여는 서랍(조합대 포함). 방금 만든 물건은 화면에 떠 있어서
     /// 끌어다 쓰거나, 탭해서 손에 든 뒤 쓸 곳을 탭한다.
     /// </summary>
     public partial class GameUI
     {
-        ScrollRect sceneScroll;
+        SceneZoom sceneZoom;
+        float sceneAspect = 1.5f;
         RectTransform bagDrawer;
         Image drawerDim;
         bool bagOpen;
@@ -27,14 +29,17 @@ namespace Survive.UI
         ItemData heldItem;
         GameObject swipeHint;
 
-        const float DrawerHeight = 1010f;
+        // 가방: 아래 띠 바로 위에 뜨는 작은 창 (장면을 덜 가린다)
+        const float DrawerHeight = 560f;
+        float DrawerOpenY => BottomBand - 8f;
+        float DrawerClosedY => -DrawerHeight - 40f;
         // 위·아래 띠: 장면은 그 사이에만 그려서, 글씨·버튼이 탐색 물건을 가리지 않게 한다
         const float TopBand = 210f, BottomBand = 250f;
         const float CardTop = 108f, CardHeight = 84f; // 띠 안의 한 줄짜리 상황 막대
         RectTransform situationDetail;
         Coroutine situationRoutine;
 
-        /// <summary>화면 전체를 채우는 탐색 장면 (세로 높이에 맞추고 좌우로 스크롤)</summary>
+        /// <summary>탐색 장면 (세로 높이에 맞춘 것이 최소 배율, 확대하면 상하좌우로 이동)</summary>
         void BuildScene(StageData st)
         {
             var view = UIKit.Stretch(UIKit.Node(screenLayer, "SceneView"));
@@ -48,29 +53,17 @@ namespace Survive.UI
             sceneImg.sprite = st.background;
             sceneImg.preserveAspect = false;
             sceneImage = sceneImg.rectTransform;
-            sceneImage.anchorMin = new Vector2(0, 0); sceneImage.anchorMax = new Vector2(0, 1);
-            sceneImage.pivot = new Vector2(0, 0.5f);
-            sceneImage.offsetMin = sceneImage.offsetMax = Vector2.zero;
-            var fitter = sceneImg.gameObject.AddComponent<AspectRatioFitter>();
-            fitter.aspectMode = AspectRatioFitter.AspectMode.HeightControlsWidth;
-            fitter.aspectRatio = st.background != null ? st.background.rect.width / st.background.rect.height : 1.5f;
-
-            sceneScroll = view.gameObject.AddComponent<ScrollRect>();
-            sceneScroll.content = sceneImage;
-            sceneScroll.horizontal = true;
-            sceneScroll.vertical = false;
-            sceneScroll.movementType = ScrollRect.MovementType.Elastic;
-            sceneScroll.elasticity = 0.12f;
-            sceneScroll.inertia = true;
-            sceneScroll.decelerationRate = 0.12f;
-            sceneScroll.scrollSensitivity = 30;
+            float aspect = st.background != null ? st.background.rect.width / st.background.rect.height : 1.5f;
+            sceneAspect = aspect;
 
             hotspotLayer = UIKit.Stretch(UIKit.Node(sceneImage, "Hotspots"));
 
-            // 처음엔 가운데부터
+            // 확대·이동. 처음엔 가운데, 최소 배율(세로를 꽉 채움)부터
             Canvas.ForceUpdateCanvases();
-            fitter.SetLayoutHorizontal();
-            sceneScroll.horizontalNormalizedPosition = 0.5f;
+            sceneZoom = view.gameObject.AddComponent<SceneZoom>();
+            sceneZoom.maxZoom = 2.2f;
+            sceneZoom.onInteract = () => { lastInteractTime = Time.unscaledTime; };
+            sceneZoom.Setup(sceneImage, aspect);
             if (Application.isPlaying) StartCoroutine(CenterSceneNextFrame());
 
             // 위·아래 띠 (장면을 가리지 않는 단단한 바탕)
@@ -99,7 +92,7 @@ namespace Survive.UI
             var title = UIKit.Txt(bar.rectTransform, "Title", st.situationTitle, 38, UIKit.Hex("EEEDFE"), TextAnchor.MiddleLeft, true);
             title.resizeTextForBestFit = true; title.resizeTextMinSize = 26; title.resizeTextMaxSize = 38;
             UIKit.Stretch(title.rectTransform, 24, 0, 110, 0);
-            var more = UIKit.Txt(bar.rectTransform, "More", "자세히", 26, UIKit.NightSub, TextAnchor.MiddleRight, true);
+            var more = UIKit.Txt(bar.rectTransform, "More", "자세히", 30, UIKit.NightSub, TextAnchor.MiddleRight, true);
             UIKit.Stretch(more.rectTransform, 0, 0, 22, 0);
             var bb = bar.gameObject.AddComponent<Button>();
             bb.transition = Selectable.Transition.None;
@@ -117,6 +110,12 @@ namespace Survive.UI
             cb.onClick.AddListener(() => ShowSituationDetail(false));
             situationDetail.gameObject.SetActive(false);
             if (Application.isPlaying) ShowSituationDetail(true, 5f);
+        }
+
+        /// <summary>스냅샷·테스트용: 장면을 그 자리(0~1)로 확대해 둔다</summary>
+        public void DebugZoom(Vector2 normalized, float zoom)
+        {
+            if (sceneZoom != null) sceneZoom.FocusOn(normalized, zoom, true);
         }
 
         void ShowSituationDetail(bool show, float autoHide = 6f)
@@ -137,11 +136,11 @@ namespace Survive.UI
         IEnumerator CenterSceneNextFrame()
         {
             yield return null;
-            if (sceneScroll != null) sceneScroll.horizontalNormalizedPosition = 0.5f;
-            // 처음 한 번: 좌우로 밀어보라는 안내
-            if (swipeHint == null && Session != null && stageIndex <= 1)
+            if (sceneZoom != null) sceneZoom.Setup(sceneImage, sceneAspect);
+            // 처음 한 번: 둘러보기·확대 안내
+            if (swipeHint == null && Session != null && stageIndex <= 1 && ChapterIdx == 0)
             {
-                var hint = UIKit.Txt(screenLayer, "SwipeHint", "←  화면을 밀어서 둘러보세요  →", 40, Color.white, TextAnchor.MiddleCenter, true);
+                var hint = UIKit.Txt(screenLayer, "SwipeHint", "밀어서 둘러보고, 두 손가락으로 크게 보세요", 40, Color.white, TextAnchor.MiddleCenter, true);
                 UIKit.Box(hint.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -60), new Vector2(1000, 80));
                 var o = hint.gameObject.AddComponent<Outline>(); o.effectColor = new Color(0, 0, 0, 0.7f); o.effectDistance = new Vector2(3, -3);
                 swipeHint = hint.gameObject;
@@ -192,7 +191,7 @@ namespace Survive.UI
         /// <summary>가방 서랍 (조합대 + 가방 칸). 처음엔 닫혀 있다.</summary>
         void BuildBagDrawer()
         {
-            drawerDim = UIKit.Img(screenLayer, "DrawerDim", new Color(0, 0, 0, 0.35f));
+            drawerDim = UIKit.Img(screenLayer, "DrawerDim", new Color(0, 0, 0, 0.18f));
             UIKit.Stretch(drawerDim.rectTransform);
             drawerDim.raycastTarget = true;
             var db = drawerDim.gameObject.AddComponent<Button>();
@@ -205,14 +204,15 @@ namespace Survive.UI
             bagDrawer = drawer.rectTransform;
             bagDrawer.anchorMin = new Vector2(0, 0); bagDrawer.anchorMax = new Vector2(1, 0);
             bagDrawer.pivot = new Vector2(0.5f, 0);
-            bagDrawer.sizeDelta = new Vector2(0, DrawerHeight);
-            bagDrawer.anchoredPosition = new Vector2(0, -DrawerHeight - 40);
-            var ds = drawer.gameObject.AddComponent<Shadow>(); ds.effectColor = new Color(0, 0, 0, 0.3f); ds.effectDistance = new Vector2(0, 8);
+            bagDrawer.sizeDelta = new Vector2(-32, DrawerHeight);
+            bagDrawer.anchoredPosition = new Vector2(0, DrawerClosedY);
+            var ds = drawer.gameObject.AddComponent<Shadow>(); ds.effectColor = new Color(0, 0, 0, 0.3f); ds.effectDistance = new Vector2(0, -6);
+            var dO = drawer.gameObject.AddComponent<Outline>(); dO.effectColor = UIKit.Hex("E3D5B8"); dO.effectDistance = new Vector2(3, -3);
 
             var handle = UIKit.Panel(bagDrawer, "Handle", UIKit.Line, 3f);
-            UIKit.Box(handle.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -24), new Vector2(140, 12));
-            var close = UIKit.Btn(bagDrawer, "Close", "닫기", () => SetBag(false), UIKit.Hex("ECECE9"), UIKit.Ink, 32);
-            UIKit.Box((RectTransform)close.transform, new Vector2(1, 1), new Vector2(-110, -70), new Vector2(160, 76));
+            UIKit.Box(handle.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -18), new Vector2(120, 10));
+            var close = UIKit.Btn(bagDrawer, "Close", "닫기", () => SetBag(false), UIKit.Hex("ECECE9"), UIKit.Ink, 30);
+            UIKit.Box((RectTransform)close.transform, new Vector2(1, 1), new Vector2(-96, -52), new Vector2(150, 70));
 
             BuildCraftPanel();
             BuildBagPanel();
@@ -226,11 +226,18 @@ namespace Survive.UI
             if (bagDrawer == null) return;
             bagOpen = open;
             if (open) { heldItem = null; RefreshFloating(); }
+            else if (craftSlots[0] != null || craftSlots[1] != null)
+            {
+                // 조합하지 않고 닫으면 조합칸을 비운다 (닫은 사이 물건이 바뀌어도 칸에 남지 않게)
+                craftSlots[0] = craftSlots[1] = null;
+                if (craftButton != null) RefreshCraftSlots();
+                RefreshBag();
+            }
             drawerDim.gameObject.SetActive(open);
             if (!Application.isPlaying)
             {
                 bagDrawer.gameObject.SetActive(open);
-                bagDrawer.anchoredPosition = new Vector2(0, open ? 0 : -DrawerHeight - 40);
+                bagDrawer.anchoredPosition = new Vector2(0, open ? DrawerOpenY : DrawerClosedY);
                 return;
             }
             if (drawerRoutine != null) StopCoroutine(drawerRoutine);
@@ -240,7 +247,7 @@ namespace Survive.UI
         IEnumerator DrawerAnim(bool open)
         {
             bagDrawer.gameObject.SetActive(true);
-            float from = bagDrawer.anchoredPosition.y, to = open ? 0 : -DrawerHeight - 40;
+            float from = bagDrawer.anchoredPosition.y, to = open ? DrawerOpenY : DrawerClosedY;
             for (float t = 0; t < 0.22f; t += Time.unscaledDeltaTime)
             {
                 float k = t / 0.22f; k = 1f - (1f - k) * (1f - k);
@@ -277,7 +284,7 @@ namespace Survive.UI
             var sh = token.gameObject.AddComponent<Shadow>(); sh.effectColor = new Color(0, 0, 0, 0.35f); sh.effectDistance = new Vector2(0, -8);
             floatingIcon = UIKit.Img(floatingToken, "Icon", Color.white);
             UIKit.Stretch(floatingIcon.rectTransform, 16, 16, 16, 16);
-            floatingLabel = UIKit.Txt(floatingToken, "Label", "", 26, Color.white, TextAnchor.MiddleCenter, true);
+            floatingLabel = UIKit.Txt(floatingToken, "Label", "", 30, Color.white, TextAnchor.MiddleCenter, true);
             UIKit.Box(floatingLabel.rectTransform, new Vector2(0.5f, 0), new Vector2(0, -24), new Vector2(300, 40));
             var lo = floatingLabel.gameObject.AddComponent<Outline>(); lo.effectColor = new Color(0, 0, 0, 0.75f); lo.effectDistance = new Vector2(2, -2);
             floatingView = token.gameObject.AddComponent<ItemSlotView>();

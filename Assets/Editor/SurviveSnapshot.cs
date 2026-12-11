@@ -117,14 +117,15 @@ namespace Survive.EditorTools
                 Step("04_stage_1-1_locked_palm", () =>
                 {
                     ui.StartStage(0);
-                    Tap("bush", 2);
-                    Tap("sand");
+                    Tap("twig");
+                    Tap("nest");
+                    Tap("boot");
                     Tap("palm"); // 도구 없이 → 손이 안 닿는다
                 });
 
                 Step("05_stage_1-1_craft_ready", () =>
                 {
-                    Tap("rocks");
+                    Tap("crab");
                     Tap("wreck");
                     Tap("palm", 1, "long_stick");
                     ui.PlaceInCraftSlot(I("stone"), 0);
@@ -149,7 +150,7 @@ namespace Survive.EditorTools
                 Step("07_life_lost", () =>
                 {
                     ui.StartStage(1);
-                    Tap("mast");
+                    Tap("boat");
                     ui.PlaceInCraftSlot(I("wet_sail"), 0);
                     ui.PlaceInCraftSlot(I("campfire"), 1);
                     ui.DoCraft(); // 탄 돛 → 목숨 -1, 되돌림
@@ -177,9 +178,9 @@ namespace Survive.EditorTools
                 Step("09_stage_1-4_bag_full", () =>
                 {
                     ui.StartStage(3);
-                    Tap("driftwood");
-                    Tap("bush", 2);
-                    Tap("crate");
+                    Tap("flag");
+                    Tap("toyboat");
+                    Tap("hammock");
                     Tap("palm", 3, "long_stick"); // 세 번째(코코넛)는 가방이 꽉 차서 안 들어감
                 });
 
@@ -198,7 +199,7 @@ namespace Survive.EditorTools
                 Step("13_hint_popup", () =>
                 {
                     ui.StartStage(0);
-                    Tap("bush", 2);
+                    Tap("twig"); Tap("nest");
                     ui.ShowHintPopup();
                 });
 
@@ -219,8 +220,8 @@ namespace Survive.EditorTools
                 Step("18_stage_1-3_filter", () =>
                 {
                     ui.StartStage(2);
-                    Tap("sand"); Tap("driftwood", 2); Tap("shore");
-                    ui.UseItemOnSpot(I("empty_bottle"), ui.Session.Stage.spots.Find(x => x.id == "puddle"));
+                    Tap("cooler"); Tap("chair"); Tap("scarecrow"); Tap("hourglass");
+                    ui.UseItemOnSpot(I("empty_bottle"), ui.Session.Stage.spots.Find(x => x.id == "tire"));
                     ui.CraftWithStructure(I("branch"), I("campfire"));
                     ui.PlaceInCraftSlot(I("fine_sand"), 0); ui.PlaceInCraftSlot(I("charcoal"), 1); ui.DoCraft();
                     ui.PlaceInCraftSlot(I("filter_layer"), 0); ui.PlaceInCraftSlot(I("cloth_scrap"), 1); ui.DoCraft();
@@ -243,7 +244,7 @@ namespace Survive.EditorTools
                 Step("23a_craft_success_popup", () =>
                 {
                     ui.StartStage(4);
-                    Tap("pole"); Tap("crate"); Tap("worms"); Tap("rocks"); Tap("pebbles");
+                    Tap("ladder"); Tap("anchor"); Tap("sneaker"); Tap("bucket"); Tap("net");
                     ui.PlaceInCraftSlot(I("long_stick"), 0);
                     ui.PlaceInCraftSlot(I("rope"), 1);
                     ui.DoCraft(); // 낚싯대
@@ -273,7 +274,7 @@ namespace Survive.EditorTools
                 {
                     ui.ClosePopup();
                     ui.StartStage(8);
-                    Tap("pebbles", 2); Tap("rocks", 2); Tap("logs"); Tap("crate");
+                    Tap("stepping", 2); Tap("clam", 2); Tap("hut"); Tap("buoy");
                     ui.PlaceInCraftSlot(I("pebble"), 0); ui.PlaceInCraftSlot(I("pebble"), 1); ui.DoCraft();
                     ui.PlaceInCraftSlot(I("log"), 0); ui.PlaceInCraftSlot(I("rope"), 1); ui.DoCraft();
                     ui.ClosePopup();
@@ -286,8 +287,69 @@ namespace Survive.EditorTools
                     if (!ui.Session.IsCleared) log.AppendLine("  [경고] SOS가 완성되지 않음");
                 });
 
+                Step("27_stage_1-1_zoomed", () =>
+                {
+                    ui.ClosePopup();
+                    ui.StartStage(0);
+                    ui.DebugZoom(new Vector2(0.33f, 0.45f), 2.2f);
+                    Tap("fishbone"); // 꽝: 한마디만
+                });
+
+                Step("28_stage_select_unlocked", () =>
+                {
+                    Progress.ResetMemory();
+                    Progress.SetRating("1-1", 3);
+                    Progress.MarkCleared(0, content.stages.Count);
+                    Progress.PendingUnlock = 1;
+                    ui.ShowStageSelect();
+                });
+
+                Step("29_chapter_poster", () => ui.ShowChapterSelect());
+
+                Step("30_chapter_next_locked", () =>
+                {
+                    ui.ShowChapterSelect();
+                    ui.DebugChapterPage(1);
+                });
+
+                Step("31_chapter2_unlocked", () =>
+                {
+                    Progress.ResetMemory();
+                    foreach (var st in content.stages) Progress.SetRating(st.stageId, 3);
+                    ui.ShowChapterSelect(); // 편집 모드에서는 연출 없이 열린 상태
+                    ui.DebugChapterPage(1);
+                });
+
+                Step("32_stage_select_ch2", () =>
+                {
+                    ui.SelectChapter(1);
+                    ui.ShowStageSelect();
+                });
+
+                foreach (var id in new[] { 0, 2, 5, 8, 10 })
+                {
+                    int idx = id;
+                    Step($"33_stage_2-{idx + 1}", () =>
+                    {
+                        ui.SelectChapter(1);
+                        ui.StartStage(idx);
+                        ui.ClosePopup();
+                    });
+                }
+
+                Step("34_stage_2-5_shirt_gone", () =>
+                {
+                    ui.SelectChapter(1);
+                    ui.StartStage(4);
+                    ui.ClosePopup();
+                    Tap("broom"); Tap("hangers");
+                    ui.PlaceInCraftSlot(I("broom"), 0); ui.PlaceInCraftSlot(I("wire_hanger"), 1); ui.DoCraft();
+                    Tap("shirt", 1, "hook_pole");
+                });
+
                 Step("16_floating_menu", () =>
                 {
+                    ui.SelectChapter(0);
                     ui.StartStage(0);
                     ui.ClosePopup();
                     UnityEngine.UI.Button menu = null;

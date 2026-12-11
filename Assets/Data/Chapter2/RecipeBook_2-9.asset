@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb5d8ae16f3113340b2c51037a72bdb9, type: 3}
+  m_Name: RecipeBook_2-9
+  m_EditorClassIdentifier: Assembly-CSharp::Survive.RecipeBook
+  recipes:
+  - {fileID: 11400000, guid: 78329a53815357f4890067852f26e238, type: 2}
+  - {fileID: 11400000, guid: 1c7a550c47d6e7845a401f6ce4702200, type: 2}
+  - {fileID: 11400000, guid: ae251b9f18c66d54ba1b0869ed7e941c, type: 2}
+  - {fileID: 11400000, guid: 59d05fd205842c64a95ead8f53c8df45, type: 2}
+  genericFailure: {fileID: 11400000, guid: 43cdc3a2d9effa946a3ab90ce7cd6c2e, type: 2}

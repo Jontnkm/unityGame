@@ -118,6 +118,7 @@ namespace Survive
                     Progress.Discover(t.output);
                     if (!string.IsNullOrEmpty(t.line)) Message?.Invoke(t.line);
                     ItemChanged?.Invoke(spot, t);
+                    CheckClearOnly();
                     return SpotResult.Changed;
                 }
             }
@@ -165,6 +166,7 @@ namespace Survive
             st.taps = 0;
             Progress.Discover(item); // 찾은 물건도 생존도감에 등록
             SpotFound?.Invoke(spot, item); // 화면에서 물건이 튀어나와 가방으로 날아간다
+            CheckClearOnly();
             return SpotResult.Found;
         }
 
@@ -211,6 +213,19 @@ namespace Survive
         /// <summary>지금 상태에서 아직 목표까지 갈 수 있는가 (테스트·판정 공용)</summary>
         public bool CanReachGoal()
             => GoalSolver.CanReach(AvailableItems(), Stage.goal, Stage.recipeBook, Changes(), 9, Stage.goalParts);
+
+        /// <summary>찾기·가져가기로 목표 물건이 생긴 경우 (실패 판정은 하지 않음)</summary>
+        void CheckClearOnly()
+        {
+            if (IsCleared) return;
+            if (Inventory.Count(Stage.goal) == 0 && PartsComplete()) Inventory.ForceAdd(Stage.goal);
+            if (Inventory.Count(Stage.goal) > 0)
+            {
+                IsCleared = true;
+                Progress.AddGold(Stage.goldReward);
+                Cleared?.Invoke();
+            }
+        }
 
         void CheckState()
         {

@@ -85,6 +85,8 @@ namespace Survive
         public bool removeOnEmpty;
         [Tooltip("사라질 때 덮을 영역 (배경 기준 0~1: x=왼쪽, y=아래, z=오른쪽, w=위)")]
         public Vector4 removeRect;
+        [Tooltip("꽝: 아무것도 안 나오고 운수 한마디(emptyMessage)만. 장면을 오밀조밀하게 만드는 미끼 오브젝트")]
+        public bool decoy;
         [Tooltip("조사할 때마다 순서대로 나오는 물건")]
         public List<ItemData> finds = new List<ItemData>();
         [Tooltip("도구 없이 탭했을 때 나오는 단서")]

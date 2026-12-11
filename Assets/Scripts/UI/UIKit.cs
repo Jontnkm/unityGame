@@ -14,7 +14,7 @@ namespace Survive.UI
         public static Font Bold;
 
         public static readonly Color Ink = Hex("1F1F1E");
-        public static readonly Color Sub = Hex("5A5A55");
+        public static readonly Color Sub = Hex("44443F"); // 글씨가 흐려 보이지 않게 조금 진하게
         public static readonly Color Paper = Hex("FBFAF7");
         public static readonly Color Line = Hex("D6D6D2");
         public static readonly Color Accent = Hex("E8833A");

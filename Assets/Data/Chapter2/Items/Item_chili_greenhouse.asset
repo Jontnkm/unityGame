@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: accd970c5f9aa454592a692ae5458c0c, type: 3}
+  m_Name: Item_chili_greenhouse
+  m_EditorClassIdentifier: Assembly-CSharp::Survive.ItemData
+  id: chili_greenhouse
+  displayName: "\uACE0\uCD94 \uBE44\uB2D0\uD558\uC6B0\uC2A4"
+  description: "\uBE44\uB2D0\uB85C \uACE0\uCD94\uB97C \uB36E\uC5B4 \uC92C\uB2E4. \uACE0\uCD94\uB294 \uD589\uBCF5\uD574\uC84C\uB2E4. \uB098\uB294 \uC816\uC5C8\uB2E4."
+  icon: {fileID: 21300000, guid: 582446597c9871c45a98805ebea1e9cc, type: 3}
+  isStructure: 0
+  isFailure: 1
+  isTool: 0
