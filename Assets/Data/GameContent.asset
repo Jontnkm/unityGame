@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a56d02babfc8d946a407fb44c0d3aee, type: 3}
+  m_Name: GameContent
+  m_EditorClassIdentifier: Assembly-CSharp::Survive.GameContent
+  gameTitle: "\uC0DD\uC874\uC77C\uC9C0"
+  regularFont: {fileID: 12800000, guid: 88a2c2288057781418f2bf9ceac67797, type: 3}
+  boldFont: {fileID: 12800000, guid: 88a2c2288057781418f2bf9ceac67797, type: 3}
+  stages:
+  - {fileID: 11400000, guid: 6e6f4cedcc6af97499e55fc23364b422, type: 2}
+  - {fileID: 11400000, guid: 2ce787a5f9e679c4ca8b29819e8dd51a, type: 2}
+  - {fileID: 11400000, guid: a8f5ba256cddb3342b06d1161781a8dc, type: 2}
+  - {fileID: 11400000, guid: 8dc9ced6aa086bb42aaabfe2641ff3a5, type: 2}
+  - {fileID: 11400000, guid: f844a9b962e550d43ae6fa72cd697fb5, type: 2}
+  - {fileID: 11400000, guid: 27735dd66fe8e6c4382c0463e6a0b808, type: 2}
+  - {fileID: 11400000, guid: 1eee0d4c4a8e28149891c10571c9be7b, type: 2}
+  - {fileID: 11400000, guid: c5614792b11d77542ac7ccea889f632a, type: 2}
+  - {fileID: 11400000, guid: 366823c484bc0414baa5bd37af6e251e, type: 2}
+  - {fileID: 11400000, guid: 62216355419499b4a883da9a04c7b5eb, type: 2}
+  - {fileID: 11400000, guid: d2fe52bb5ec070041bac0a709fe6441a, type: 2}
+  prologue:
+  - image: {fileID: 21300000, guid: 3632380835e78904aaf07d4659863c3c, type: 3}
+    text: "\uC624\uC6B4\uC218, 28\uC138.\n\uC774\uB984\uC5D0 '\uC6B4'\uC774 \uB450 \uBC88 \uB4E4\uC5B4\uAC04\uB2E4.\n\uC2E4\uC81C \uC6B4\uC740 0\uBC88."
+  - image: {fileID: 21300000, guid: 3632380835e78904aaf07d4659863c3c, type: 3}
+    text: "\uC0AC\uD68C\uC790: \u201C1\uB4F1, \uD06C\uB8E8\uC988 \uC5EC\uD589! \uC624\uC6B4\uC218 \uC528!\u201D\n\uC6B4\uC218: \u201C...\uC81C\uAC00\uC694?\u201D"
+  - image: {fileID: 21300000, guid: 5cdbc16567ae2584da1237cd625d5fa5, type: 3}
+    text: "\uC6B4\uC218: \u201C\uB4DC\uB514\uC5B4 \uB0B4 \uC778\uC0DD\uC5D0\uB3C4 \uBCD5\uC774 \uB4DC\uB294\uAD6C\uB098.\u201D"
+  - image: {fileID: 21300000, guid: 80084778dfe2e2f4e8509feb12d33e05, type: 3}
+    text: "\uADF8\uB0A0 \uBC24, \uB9D1\uC74C\uC774\uB77C\uB358 \uD558\uB298\uC774 \uB4A4\uC9D1\uD614\uB2E4.\n\n\uBC29\uC1A1: \u201C\uC2B9\uAC1D \uC5EC\uB7EC\uBD84, \uAD6C\uBA85\uC870\uB07C\uB97C \uBC1B\uC544\n\uAC11\uD310\uC73C\uB85C \uBAA8\uC5EC \uC8FC\uC138\uC694!\u201D"
+  - image: {fileID: 21300000, guid: 80084778dfe2e2f4e8509feb12d33e05, type: 3}
+    text: "...\uB9C8\uC9C0\uB9C9 \uC870\uB07C\uB294\n\uC6B4\uC218 \uBC14\uB85C \uC55E \uC0AC\uB78C\uC5D0\uAC8C \uB3CC\uC544\uAC14\uB2E4."
+  - image: {fileID: 21300000, guid: cd14ea5acb1bcb34e8d17f1cf6378387, type: 3}
+    text: "\uC6B4\uC218: \u201C\uC7A0\uAE50, \uAD6C\uBA85\uC870\uB07C \uC81C \uAC70\uB294\uC694?!\u201D"
+  - image: {fileID: 21300000, guid: cd14ea5acb1bcb34e8d17f1cf6378387, type: 3}
+    text: "\uC778\uC0DD \uCCAB \uB2F9\uCCA8\uC758 \uC720\uD6A8\uAE30\uAC04\uC740\n\uB531 \uC0AC\uD758\uC774\uC5C8\uB2E4."
+  - image: {fileID: 21300000, guid: c753917d7405a674a85fc6efda9c538c, type: 3}
+    text: "\uC6B4\uC218: \u201C...\uC5ED\uC2DC.\u201D"
+  ending:
+  - image: {fileID: 21300000, guid: 7b6c6ee2d1df7f24e9fa6061d219e3f9, type: 3}
+    text: "\uC6B4\uC218: \u201C\uC798 \uC788\uC5B4\uB77C, \uC9D1\uC8FC\uC778.\u201D"
+  - image: {fileID: 0}
+    text: "3\uC8FC \uB4A4, \uC11C\uC6B8.\n\uC6B4\uC218\uC758 \uC720\uBA85\uC138\uB294 \uB531 15\uCD08\uC600\uB2E4.\n\n\uC6B4\uC218: \u201C\uC774\uC81C \uD3C9\uBC94\uD558\uAC8C \uC0B4 \uAC70\uC57C.\u201D"
+  - image: {fileID: 0}
+    text: "\uC625\uC0C1\uC5D0\uC11C \uBE68\uB798\uB97C \uB108\uB294 \uC6B4\uC218.\n\n\uC6B4\uC218: \u201C\uC77C\uAE30\uC608\uBCF4 \uB9D1\uC74C\uC774\uB798. \uADF8\uB7FC \uAD1C\uCC2E\uACA0\uC9C0.\u201D"
+  - image: {fileID: 21300000, guid: 90d8320a63db58349a42183698e55099, type: 3}
+    text: "\uC6B4\uC218: \u201C...\uC5ED\uC2DC.\u201D"
+  - image: {fileID: 21300000, guid: 545899d16a3876c4e8a455de5ade29a1, type: 3}
+    text: "\uC218\uCCA9: \u201C\uB610 \uB9CC\uB0AC\uAD70. \uC774\uBC88\uC5D4 \uC625\uC0C1\uC778\uAC00?\u201D\n\uC6B4\uC218: \u201C\uB204\uAD6C\uC138\uC694 \uB3C4\uB300\uCCB4?!\u201D\n\n<size=36>\uCC55\uD130 2 \xB7 \uC625\uC0C1 (\uC900\uBE44 \uC911)</size>"
+  titleArt: {fileID: 21300000, guid: c753917d7405a674a85fc6efda9c538c, type: 3}
+  loadingArt: {fileID: 21300000, guid: d89f4dad322b62e44aa815b9d4c3d54b, type: 3}
+  loadBarFrame: {fileID: 21300000, guid: ed330a84cc762b84aba57dda45e59f7b, type: 3}
+  loadBarFill: {fileID: 21300000, guid: 2d07f17604b778349bd31077c1d5b0d7, type: 3}
+  loadBarStripes: {fileID: 21300000, guid: ffeb2c3943aa609489d0d3a50b2f3623, type: 3}
+  unsuFaces:
+  - {fileID: 21300000, guid: 8ee8dac27dd463546bd014f4a4afd3ef, type: 3}
+  - {fileID: 21300000, guid: 2e40f5768bb7b8f46a35a28f83ad77c6, type: 3}
+  - {fileID: 21300000, guid: ee017c2db609f644ab1b8fed1f859a00, type: 3}
+  - {fileID: 21300000, guid: 68da455ebcd4071408663406aff615fe, type: 3}
+  - {fileID: 21300000, guid: 5bc6ff062fb5f37498558eede5426737, type: 3}
+  - {fileID: 21300000, guid: fc6564bf622a80549ab7acd92437fbb9, type: 3}
+  - {fileID: 21300000, guid: d45c196e641196d43a79c4e15dc32935, type: 3}
+  - {fileID: 21300000, guid: a0367ead757997c4a900418e4860977c, type: 3}
+  ratingOn: {fileID: 21300000, guid: 40116d8dc7abafd4298086fe32c4322f, type: 3}
+  ratingOff: {fileID: 21300000, guid: 78038921fc15ab54fa9386333a17bb40, type: 3}
+  lockClosed: {fileID: 21300000, guid: 09b5ff7990bf9754d9d867b8e12f6f2c, type: 3}
+  lockBroken: {fileID: 21300000, guid: eeb93252cf7c2274a97deec0007eb2c9, type: 3}
+  iconMenu: {fileID: 21300000, guid: 1451f5f871b2e0042959def9866b6873, type: 3}
+  iconHome: {fileID: 21300000, guid: 6ad46de55f67f63499769d781c9e4ecf, type: 3}
+  iconBook: {fileID: 21300000, guid: f7d357b62f21b034fa3991242841159a, type: 3}
+  iconSound: {fileID: 21300000, guid: b6db317578e5aad499e1a9d73d71d87f, type: 3}
+  iconGold: {fileID: 21300000, guid: 76c54cad3f709f946ab26887335e0ad7, type: 3}
+  iconAd: {fileID: 21300000, guid: f59f23f744c374549989c7f6658a42f8, type: 3}
+  iconHint: {fileID: 21300000, guid: 925f1abc2bc5cdf439a6f0293e8065fe, type: 3}
+  iconRetry: {fileID: 21300000, guid: 2d3a3169af54ace4fa8efa78d37dc349, type: 3}
+  heartFull: {fileID: 21300000, guid: 93372507c981a8e4d8af4df7f3cab560, type: 3}
+  iconBag: {fileID: 21300000, guid: cf0fd472e7a188641a7c75fdc2bcd2bd, type: 3}
+  heartEmpty: {fileID: 21300000, guid: f98a01d4719c01448bed6acbdeda6925, type: 3}
+  music: {fileID: 8300000, guid: 0574d5012a01d524cbf22565101cea8b, type: 3}
+  musicTitle: {fileID: 8300000, guid: 0b17b83fcb7c6994eb3431150d0212b5, type: 3}
+  musicMap: {fileID: 8300000, guid: 3136e1d299b6b7545b0459c1258ef90d, type: 3}
+  sounds:
+  - name: tap
+    clip: {fileID: 8300000, guid: 48780836677a66248a348bb171052167, type: 3}
+  - name: dig
+    clip: {fileID: 8300000, guid: 8385832a68111834a80f5bbb19beeae5, type: 3}
+  - name: found
+    clip: {fileID: 8300000, guid: 26c866ff855cc0d419a9dd78ce69e448, type: 3}
+  - name: tool
+    clip: {fileID: 8300000, guid: ec4e796f98a7c2549acc43b3489aa90f, type: 3}
+  - name: locked
+    clip: {fileID: 8300000, guid: 77fbbfe033227cc49b960be9d59e9b8b, type: 3}
+  - name: craft_ok
+    clip: {fileID: 8300000, guid: 79419e64965e0a84a87c13f23c06695a, type: 3}
+  - name: craft_fail
+    clip: {fileID: 8300000, guid: 78b3fc7f64df12043babd08435949e83, type: 3}
+  - name: clear
+    clip: {fileID: 8300000, guid: 1488c227002e5db40a58a99dbcf2aa55, type: 3}
+  - name: unlock
+    clip: {fileID: 8300000, guid: 5e8919a472d36b24d9791a7751d83006, type: 3}
+  - name: button
+    clip: {fileID: 8300000, guid: b2a57b9303dcddb4cb888b52160d6246, type: 3}
+  - name: popup
+    clip: {fileID: 8300000, guid: a4d417773c41a6e4d91d85b421b14846, type: 3}
+  - name: rating
+    clip: {fileID: 8300000, guid: 9963770150389ab4ebdb40633a8cb380, type: 3}
+  - name: title_in
+    clip: {fileID: 8300000, guid: f022930412d50f742823cde7ffd23dad, type: 3}

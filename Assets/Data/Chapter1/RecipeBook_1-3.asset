@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb5d8ae16f3113340b2c51037a72bdb9, type: 3}
+  m_Name: RecipeBook_1-3
+  m_EditorClassIdentifier: Assembly-CSharp::Survive.RecipeBook
+  recipes:
+  - {fileID: 11400000, guid: f8a5da53c7bc16241ac5d7ba4673284b, type: 2}
+  - {fileID: 11400000, guid: 3c95cb7f78ac5d344a3e276511d48345, type: 2}
+  - {fileID: 11400000, guid: 015c5193bd3f8a64abb62d649e54d015, type: 2}
+  - {fileID: 11400000, guid: 6ff9aad57648ede4c9a7a559f97a3813, type: 2}
+  - {fileID: 11400000, guid: 2d7b3d2204fcffb49a4d3f0b97e55d9e, type: 2}
+  - {fileID: 11400000, guid: 397cfe93f1b589a4a879825963a118ef, type: 2}
+  - {fileID: 11400000, guid: ed663639ad5f6bf4a99216a179b2c715, type: 2}
+  - {fileID: 11400000, guid: 36822d43b2da2f34cacdd3e1f2ac4111, type: 2}
+  - {fileID: 11400000, guid: 1e303c3579d82d8419d5967adc1618a8, type: 2}
+  - {fileID: 11400000, guid: 5cc7c724a5d63354fb5841fc19da5df2, type: 2}
+  - {fileID: 11400000, guid: f871f161d25ca7b48b099e848dfbe677, type: 2}
+  - {fileID: 11400000, guid: ac1f776fd4bf73d4097f24fe13235f73, type: 2}
+  - {fileID: 11400000, guid: d8daf68b7c6167440ab9439c8c71fb3e, type: 2}
+  - {fileID: 11400000, guid: 2dbc2f58c7ff09d488e4b034136dd29b, type: 2}
+  - {fileID: 11400000, guid: fd7ec27c582812b4195469cecf5b2cbc, type: 2}
+  - {fileID: 11400000, guid: 1763583e6cbfedc4f9ba6a71b997b5e1, type: 2}
+  genericFailure: {fileID: 11400000, guid: f4883fd01cb7d854db8f0995cb3536d3, type: 2}

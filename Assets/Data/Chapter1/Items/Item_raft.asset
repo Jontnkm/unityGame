@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: accd970c5f9aa454592a692ae5458c0c, type: 3}
+  m_Name: Item_raft
+  m_EditorClassIdentifier: Assembly-CSharp::Survive.ItemData
+  id: raft
+  displayName: "\uB5CF\uBAA9"
+  description: "\uC644\uC131\uB41C \uB5CF\uBAA9. ...\uC815\uB9D0 \uAD1C\uCC2E\uACA0\uC9C0?"
+  icon: {fileID: 21300000, guid: e2133b2d42d5f20409d0c52ccc9d061e, type: 3}
+  isStructure: 0
+  isFailure: 0
+  isTool: 0

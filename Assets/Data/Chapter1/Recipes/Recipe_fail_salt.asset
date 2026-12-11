@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c472b96d797289d4fb150e0ee7f6e654, type: 3}
+  m_Name: Recipe_fail_salt
+  m_EditorClassIdentifier: Assembly-CSharp::Survive.RecipeData
+  a: {fileID: 11400000, guid: 957c7867011996941958db7390c86194, type: 2}
+  b: {fileID: 11400000, guid: 0bf16aa0feecdd14b81b5363abc07282, type: 2}
+  result: {fileID: 11400000, guid: 867c11523a3efa846b1398f9d1d6d709, type: 2}

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: accd970c5f9aa454592a692ae5458c0c, type: 3}
+  m_Name: Item_water_filter
+  m_EditorClassIdentifier: Assembly-CSharp::Survive.ItemData
+  id: water_filter
+  displayName: "\uC5EC\uACFC\uAE30"
+  description: "\uCC9C \uC704\uC5D0 \uBAA8\uB798\uC640 \uC22F\uC744 \uC313\uC740 \uC5EC\uACFC\uAE30. \uD759\uD0D5\uBB3C\uC744 \uBD80\uC5B4\uBCF4\uC790."
+  icon: {fileID: 21300000, guid: 93ede973b99c7bf4aac411330c5d69d5, type: 3}
+  isStructure: 1
+  isFailure: 0
+  isTool: 0

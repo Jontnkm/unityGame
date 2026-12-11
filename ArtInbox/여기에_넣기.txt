@@ -1,0 +1,2 @@
+Figma에서 내보낸 PNG 22장을 이 폴더에 넣어주세요.
+(BG_1-1~5, Sheet_A~D, Character_Unsu, P2 P3 P4 P6, S1~S5, E1 E4 E5)

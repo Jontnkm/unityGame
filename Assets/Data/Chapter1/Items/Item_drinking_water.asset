@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: accd970c5f9aa454592a692ae5458c0c, type: 3}
+  m_Name: Item_drinking_water
+  m_EditorClassIdentifier: Assembly-CSharp::Survive.ItemData
+  id: drinking_water
+  displayName: "\uB9C8\uC2E4 \uBB3C"
+  description: "\uAC78\uB7EC\uC11C \uB053\uC778 \uBB3C. \uC138\uC0C1\uC5D0\uC11C \uC81C\uC77C \uB9DB\uC788\uB2E4."
+  icon: {fileID: 21300000, guid: e659f2a40ef8b3c4789e315e242201f6, type: 3}
+  isStructure: 0
+  isFailure: 0
+  isTool: 0

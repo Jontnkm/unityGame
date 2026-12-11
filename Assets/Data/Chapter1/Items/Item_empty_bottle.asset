@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: accd970c5f9aa454592a692ae5458c0c, type: 3}
+  m_Name: Item_empty_bottle
+  m_EditorClassIdentifier: Assembly-CSharp::Survive.ItemData
+  id: empty_bottle
+  displayName: "\uBE48 \uBCD1"
+  description: "\uBAA8\uB798 \uC18D\uC5D0\uC11C \uD30C\uB0B8 \uBCD1. \uD3B8\uC9C0\uB294 \uC5C6\uB2E4. \uBB54\uAC00\uB97C \uB2F4\uC544 \uC62C \uC218 \uC788\uB2E4."
+  icon: {fileID: 21300000, guid: 34edc7cdc8883aa4abde589d7b9149ed, type: 3}
+  isStructure: 0
+  isFailure: 0
+  isTool: 0

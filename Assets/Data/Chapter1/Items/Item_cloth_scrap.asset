@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: accd970c5f9aa454592a692ae5458c0c, type: 3}
+  m_Name: Item_cloth_scrap
+  m_EditorClassIdentifier: Assembly-CSharp::Survive.ItemData
+  id: cloth_scrap
+  displayName: "\uCC9C \uC870\uAC01"
+  description: "\uB098\uBB34\uC5D0 \uAC78\uB824 \uC788\uB358 \uCC9C \uC870\uAC01. \uAC70\uB984\uB9DD\uC73C\uB85C \uB531\uC774\uB2E4."
+  icon: {fileID: 21300000, guid: 656c0028f90294b43878a50859483b83, type: 3}
+  isStructure: 0
+  isFailure: 0
+  isTool: 0

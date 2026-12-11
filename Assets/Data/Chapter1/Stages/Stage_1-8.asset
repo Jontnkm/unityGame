@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaf865f53f954174384213e1f67330c9, type: 3}
+  m_Name: Stage_1-8
+  m_EditorClassIdentifier: Assembly-CSharp::Survive.StageData
+  stageId: 1-8
+  situationTitle: "\uAC8C \uB5BC\uAC00 \uBAB0\uB824\uC640\uC694"
+  situationText: "\uBC24. \uC5B4\uC81C \uC7A1\uC740 \uAC8C\uC758 \uCE5C\uAD6C\uB4E4\uC774 \uBCF5\uC218\uD558\uB7EC \uBAB0\uB824\uC628\uB2E4!"
+  introMood: 3
+  introLine: "\uBB50, \uBB50\uC57C \uC800 \uAC8C \uB5BC\uB294?! \uC5B4\uC81C \uADF8 \uAC8C\uC758 \uCE5C\uAD6C\uB4E4\uC778\uAC00?"
+  introStealItem: {fileID: 0}
+  introStealSpot: 
+  notebookHint: "\uB4E4\uACE0 \uB2E4\uB2D0 \uC218 \uC788\uB294 \uBD88\uC744 \uB9CC\uB4E4\uC5B4\uB77C. \uCC9C\uC5D0 \uC9C4\uC561\uC744 \uBA39\uC774\uBA74 \uC624\uB798 \uD0C4\uB2E4."
+  journalEntry: "\uD45C\uB958 8\uC77C\uC9F8. \uD683\uBD88\uB85C \uAC8C \uB5BC\uB97C \uCAD3\uC544\uB0C8\uB2E4. \uBCF5\uC218\uB294 \uC544\uBB34\uAC83\uB3C4 \uD574\uACB0\uD558\uC9C0 \uBABB\uD55C\uB2E4\uACE0 \uAC8C\uB4E4\uC5D0\uAC8C \uC804\uD558\uACE0 \uC2F6\uB2E4."
+  bagCapacity: 8
+  startItems:
+  - item: {fileID: 11400000, guid: 0bf16aa0feecdd14b81b5363abc07282, type: 2}
+    count: 1
+  goalParts: []
+  spots:
+  - id: tree
+    label: "\uC9C4\uC561 \uD750\uB974\uB294 \uB098\uBB34"
+    position: {x: 0.15, y: 0.66}
+    size: {x: 0.3, y: 0.5}
+    action: 2
+    tapsPerFind: 1
+    requiredTool: {fileID: 11400000, guid: 06b25bfd6d720ba44a7088b80baf8349, type: 2}
+    transforms: []
+    fx: 2
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    finds:
+    - {fileID: 11400000, guid: 20229314d24c2294ab0d17e53391f2dd, type: 2}
+    lockedMessage: "\uB048\uC801\uD55C \uC9C4\uC561\uC774 \uAD73\uC5B4 \uC788\uB2E4. \uB0A0\uCE74\uB85C\uC6B4 \uAC78\uB85C \uAECD\uC9C8\uC744 \uAE01\uC5B4\uC57C \uB098\uC62C \uAC83 \uAC19\uB2E4."
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uB354 \uC774\uC0C1 \uC544\uBB34\uAC83\uB3C4 \uC5C6\uB124."
+  - id: wreck
+    label: "\uB09C\uD30C \uC794\uD574"
+    position: {x: 0.48, y: 0.66}
+    size: {x: 0.34, y: 0.32}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 2
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    finds:
+    - {fileID: 11400000, guid: b35819c39ecbc9349ba7ecc1411d5a01, type: 2}
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uB354 \uC774\uC0C1 \uC544\uBB34\uAC83\uB3C4 \uC5C6\uB124."
+  - id: pole
+    label: "\uAE34 \uB9C9\uB300\uAE30"
+    position: {x: 0.2, y: 0.13}
+    size: {x: 0.4, y: 0.14}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 2
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    finds:
+    - {fileID: 11400000, guid: d80cd877d5a56c94a84a987a9cf083bc, type: 2}
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uB354 \uC774\uC0C1 \uC544\uBB34\uAC83\uB3C4 \uC5C6\uB124."
+  - id: pebbles
+    label: "\uC790\uAC08\uBC2D"
+    position: {x: 0.85, y: 0.1}
+    size: {x: 0.3, y: 0.16}
+    action: 0
+    tapsPerFind: 1
+    requiredTool: {fileID: 0}
+    transforms: []
+    fx: 4
+    removeOnEmpty: 0
+    removeRect: {x: 0, y: 0, z: 0, w: 0}
+    finds:
+    - {fileID: 11400000, guid: 8f165b0df10172b4392922e71c8f87b3, type: 2}
+    - {fileID: 11400000, guid: 8f165b0df10172b4392922e71c8f87b3, type: 2}
+    lockedMessage: 
+    progressMessage: "\uC870\uAE08\uB9CC \uB354..."
+    emptyMessage: "\uB354 \uC774\uC0C1 \uC544\uBB34\uAC83\uB3C4 \uC5C6\uB124."
+  structurePlaces:
+  - item: {fileID: 11400000, guid: 0bf16aa0feecdd14b81b5363abc07282, type: 2}
+    position: {x: 0.5, y: 0.28}
+    size: {x: 0.13, y: 0.2}
+    minCount: 1
+  goal: {fileID: 11400000, guid: 1dbbd733439a7e748b322b262f608c31, type: 2}
+  recipeBook: {fileID: 11400000, guid: c28ebadef5b125d42a7ce8cc6360fe86, type: 2}
+  goldReward: 90
+  background: {fileID: 21300000, guid: 141f836e195955d41a3e94390aa69f58, type: 3}
+  lockedThumb: {fileID: 21300000, guid: e86e9902ff6068d4f835b34343e42c74, type: 3}
+  cleanBackground: {fileID: 0}
+  solvedImage: {fileID: 21300000, guid: 6351f6a05d8d2de44878e73ad578d6d5, type: 3}
